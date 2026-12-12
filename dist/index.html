@@ -24,7 +24,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="icon.svg" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
-<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css">
+<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=5">
 </head><body>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="call" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2H3C1 2 1 4 1.5 6.5c2 8.1 8 14.1 16 16C20 23 22 23 22 21v-4c0-1-1-1.4-2-1.6l-3.6-.9c-1-.2-1.4.1-2 .8l-1.4 1.6c-2.8-1.4-5.1-3.8-6.4-6.4l1.8-1.7c.6-.5.8-1 .5-2L7.7 3.2Q7.3 2 6 2"/></symbol>
@@ -151,85 +151,117 @@
   <path d="m12 6 6 6 2.3-2.3a2.4 2.4 0 0 0 0-3.4l-2.6-2.6a2.4 2.4 0 0 0-3.4 0Z" />
 </symbol>
 </defs></svg>
-<header><div class="wrap nav"><a href="#top" class="brand"><span class="wave"></span>하윤택</a><nav><a href="#why">프로젝트 개요</a><a href="#demo">IVR 체험</a><a href="#field">현장 검증</a><a href="#roll">도입 과정</a><a href="#results">성과</a><a href="#role">담당 역할</a></nav><button onclick="showSlides(false)" class="light"><svg><use href="#ic-presentation"/></svg>발표 모드</button></div><div id="progress"></div></header>
+<header><div class="wrap nav"><a href="#top" class="brand"><span class="wave"></span>하윤택</a>
+<nav id="chapters" aria-label="프로젝트 목차"><a href="#why">역할과 판단</a><a href="#compareFlow">방식 비교</a><a href="#demo">IVR 체험</a><a href="#field">현장 검증</a><a href="#roll">도입 과정</a><a href="#results">성과</a><a href="#role">회고</a></nav>
+<div class="tools"><button onclick="showSlides(false)" class="light"><svg><use href="#ic-presentation"/></svg>발표 모드</button><button id="menu" aria-controls="chapters" aria-expanded="false">목차</button></div></div><div id="progress"></div></header>
 <main id="top">
 <div class="hero"><div class="wrap split">
 <div class="intro"><div class="label">KIMCADDIE &nbsp; / &nbsp; OPERATIONS CASE STUDY</div>
 <h1>전화 예약 자동화로<br><em>연간 1.76억 원 절감</em></h1>
-<p>전체 결제액의 약 1%를 차지하는 전화 예약 업무에 연간 약 2억 원의 인력 운영비가 들었습니다. 매장에는 익숙한 전화 방식을 유지하고, 예약 확인을 자동화해 비용을 88% 줄였습니다.</p>
-<div class="actions"><a class="btn" href="#demo" onclick="m=0;reset()"><svg><use href="#call"/></svg>IVR 직접 체험하기</a><button class="light" onclick="showSlides(true)"><svg><use href="#play"/></svg>60초 요약</button></div>
-<div class="meta">하윤택 &nbsp;·&nbsp; 운영팀 리드 <span></span> <b>IVR 프로젝트 기간</b> 2025.07 – 2025.09</div></div>
+<p>전체 결제액의 약 1%를 차지하는 전화 예약에 연간 약 2억 원의 인력 운영비가 들었습니다. 운영팀 리드로서 비용과 예약 실패 데이터를 분석해 자동화를 제안하고, 매장 인터뷰부터 운영 정책 설계와 현장 검증, 전면 도입까지 주도했습니다.</p>
+<div class="actions"><a class="btn" href="#demo" onclick="pick(0,false,false)"><svg><use href="#call"/></svg>IVR 직접 체험하기</a><button class="light" onclick="showSlides(true)"><svg><use href="#play"/></svg>60초 요약</button></div>
+<div class="meta">하윤택 &nbsp;·&nbsp; 운영팀 리드 <span></span> <b>IVR 프로젝트 기간</b> 2025.07 – 2025.09</div><ol class="path" aria-label="담당 업무"><li>문제 정의</li><li>자동화 제안</li><li>정책 설계</li><li>현장 검증</li><li>성과 관리</li></ol></div>
 <div class="visual"><div class="orbit"></div>
 <div class="mock"><div class="status">9:41 <i></i> ▴ ▰</div><small>수신 전화</small><strong>김캐디</strong><small>예약 확인 요청</small><div class="voice"></div><div class="calls"><button aria-label="미응답 체험" onclick="quick(true)"><svg><use href="#call"/></svg></button><button aria-label="바로 전화 받기" onclick="quick(false)"><svg><use href="#call"/></svg></button></div></div><div class="float f1"><b class="calendar">20</b><div>예약 요청<small>오후 7시 · 3명 · 18홀</small></div></div>
-<div class="float f2" onclick="quick(false)"><b><svg><use href="#ic-phone-incoming"/></svg></b><div>전화 받기<small>눌러서 바로 체험</small></div></div>
+<button class="float f2" onclick="quick(false)"><b><svg><use href="#ic-phone-incoming"/></svg></b><span>전화 받기<small>눌러서 바로 체험</small></span></button>
 </div></div></div>
-<div class="stats wrap"><div>연간 환산 비용 절감<strong>1억 7,600만 원</strong></div><div>운영 비용 절감률<strong>88%</strong></div><div>담당자 미운영 시간대 성공률<strong>50% <i>→</i> 70%</strong></div><div>예약 확인 가능 시간<strong>24시간</strong></div></div>
+<div class="stats wrap"><div>연간 환산 비용 절감<strong>약 1.76억 원</strong></div><div>전화 예약 운영비 절감률<strong>88%</strong></div><div>담당자 미운영 시간대 성공률<strong>50% <i>→</i> 70%</strong></div><div>예약 확인 가능 시간<strong>24시간</strong></div></div>
 <section id="why"><div class="wrap">
-<div id="details" class="profile"><div><b>김캐디 · 운영팀 리드 하윤택</b>IVR 프로젝트 기간 2025.07 – 2025.09</div><div><b>운영팀 3명 · 외부 담당자 10여 명</b>입점 매장 약 6,000개 대상</div><div><b>개발 · PO · 사업 · 외부 솔루션사 협업</b>SQL · Superset · Slack · Datadog</div></div><div class="label">BACKGROUND</div><h2>매장이 놓친 예약은 누가 확인할까요?</h2>
-<div class="cols"><p>고객이 앱에서 예약하면 매장이 먼저 수락할 수 있습니다. 매장이 정한 대기 시간이 지나도 수락하지 않은 예약만 전화 확인 대상으로 넘어갔습니다. 기존에는 외부 예약 담당자 10여 명이 슬랙에 올라온 미수락 목록을 확인하고 직접 전화를 걸었습니다.</p><p>담당자가 없는 시간대에도 하루 평균 약 200건의 예약이 들어왔고, 그중 절반가량이 실패했습니다. 매장이 전화를 받는 방식은 유지하면서 운영팀이 해야 할 일을 줄일 방법을 찾았습니다.</p></div>
-<div class="decision">
-<div class="label">DECISION</div><h2>왜 전화는 그대로 두었을까?</h2>
-<p>사장님 프로그램이나 즉시확정을 쓰면 매장에 확인 전화를 걸 필요가 없습니다. 제가 풀어야 할 문제는 그 방식을 아직 쓰지 않는 매장의 예약이었습니다.</p>
-<small>당시 운영 조건을 바탕으로 대안을 비교한 회고입니다.</small>
-<div class="options">
-<div><b>기존 인력 유지</b><span>매장이 익숙한 절차를 유지할 수 있습니다.</span><span>비용과 근무시간 외 공백이 남습니다.</span></div>
-<div><b>담당 인력 확대</b><span>더 긴 시간 예약을 확인할 수 있습니다.</span><span>인건비와 인력 관리 부담이 커집니다.</span></div>
-<div><b>매장 직접 관리 유도</b><span>전화 확인 절차를 줄일 수 있습니다.</span><span>프로그램을 쓰지 않는 매장이 남습니다.</span></div>
-<div><b>전화 자동화 <i>선택</i></b><span>매장은 계속 전화로 응답하고 시스템이 결과를 반영합니다.</span><span>오입력과 연결 장애를 관리해야 합니다.</span></div>
-</div></div>
-<h3>같은 예약<h3>같은 예약, 두 가지 처리 방식</h3>
-<div class="tabs" id="compare"><button>기존 방식</button><button>자동화 방식</button><button>동시에 비교</button><button>매장이 직접 수락</button></div><div id="flows"></div><button class="light" id="again">다시 재생</button> <button class="light" id="pause">일시정지</button><p id="desc" aria-live="polite"></p>
-</div></section>
-<div class="manualWrap"><div class="wrap">
-<div class="label">BEFORE · 기존 업무 체험</div>
-<h2>한 건을 확정하기까지 담당자가 한 일</h2>
+<div class="label">01 &nbsp; / &nbsp; OPERATIONS</div>
+<h2>전화가 필요했던 매장부터 살폈습니다</h2>
+<div class="context"><div><b>고객이 앱에서 예약하면</b><p>매장이 정한 시간 안에 수락하지 않은 예약만 슬랙에 올라왔습니다. 외부 담당자가 매장에 전화해 결과를 입력했습니다. 담당자가 없는 시간대에도 하루 평균 약 200건이 들어왔고, 그중 절반가량이 실패했습니다.</p></div>
+<div id="details"><b>제가 맡은 일</b><p>3명으로 구성된 운영팀을 이끌며 외부 예약 담당자 10여 명을 관리했습니다. 매장을 인터뷰하고 파일럿을 진행하며 개발팀, PO, 사업팀, 솔루션사와 도입 일정과 장애 대응을 조율했습니다.</p><small>SQL &nbsp; / &nbsp; Superset &nbsp; / &nbsp; Slack &nbsp; / &nbsp; Datadog</small></div></div>
+<h3>왜 전화 방식을 유지했을까요?</h3>
+<p>장기적으로는 매장이 사장님 프로그램이나 즉시확정 기능을 쓰는 편이 효율적입니다. 다만 새 프로그램을 도입하지 않는 매장도 예약을 받을 수 있어야 했습니다. 그래서 매장이 익숙한 전화로 응답하면 결과가 자동으로 반영되는 음성 자동응답 시스템(IVR)을 택했습니다.</p>
+<div class="tableScroll" tabindex="0" role="region" aria-label="네 가지 대안 비교"><table class="matrix"><thead><tr><th>비교 기준</th><th>기존 인력 유지</th><th>인력 확대</th><th>매장 직접 관리 유도</th><th>IVR 자동화 &nbsp;✓</th></tr></thead>
+<tbody><tr><th scope="row">비용 절감 여지</th><td>낮음</td><td>낮음</td><td>높음</td><td>높음</td></tr><tr><th scope="row">24시간 대응</th><td>어려움</td><td>교대 시 가능</td><td>매장에 의존</td><td>가능</td></tr><tr><th scope="row">매장 적응 부담</th><td>낮음</td><td>낮음</td><td>높음</td><td>낮음</td></tr><tr><th scope="row">확장성</th><td>낮음</td><td>낮음</td><td>높음</td><td>높음</td></tr><tr><th scope="row">예외 상황</th><td>담당자 대응</td><td>담당자 대응</td><td>매장에 의존</td><td>운영팀 직접 대응</td></tr></tbody></table></div>
+<small>당시 운영 조건을 바탕으로 회고한 정성적 비교입니다.<span class="narrow"> 표를 좌우로 밀어 비교하세요.</span></small></div></section>
+<section id="compareFlow"><div class="wrap">
+<div class="label">02 &nbsp; / &nbsp; BEFORE &amp; AFTER</div>
+<h2>같은 예약, 두 가지 처리 방식</h2>
+<div class="tabs" id="compare"><button>기존 방식</button><button>자동화 방식</button><button>동시에 비교</button><button>매장이 직접 수락</button></div><div id="flows"></div><div class="playbar"><button class="light" id="again">다시 재생</button> <button class="light" id="pause">일시정지</button><p id="desc" aria-live="polite"></p></div>
+<details id="old"><summary>기존 예약 담당자의 업무를 직접 체험하기</summary>
 <p>예약 담당자가 되어 슬랙의 미수락 목록부터 고객 앱에 결과가 표시될 때까지 진행해 보세요. 같은 예약을 아래 IVR에서 비교할 수 있습니다.</p>
 <div class="workbench" id="manual">
 <div class="tasklist"><b>예약 담당자 업무</b><ol id="tasks"></ol><button class="light" id="restartManual">처음부터</button></div>
 <div class="desk"><div id="deskHead"></div><div id="deskBody" aria-live="polite"></div><div id="deskButtons"></div></div>
 </div><small>가상의 매장과 예약으로 당시 절차를 재구성했습니다.</small>
-</div></div>
-<section id="demo"><div class="wrap"><div class="label">INTERACTIVE DEMO</div><h2>같은 예약을 IVR로 처리해 보세요</h2>
-<p>매장 전화의 키패드를 누르면 고객 앱과 운영 기록이 함께 바뀝니다. 연결 장애와 시스템 점검은 운영팀 시점에서 체험합니다. 실제 통화나 예약은 발생하지 않습니다.</p>
-<div id="choices"></div><div class="sim" id="sim">
+</details></div></section>
+<section id="demo"><div class="wrap"><div class="label">03 &nbsp; / &nbsp; INTERACTIVE DEMO</div><h2>매장과 운영팀의 입장에서 체험해 보세요</h2>
+<p>가상 예약으로 재구성했습니다. 실제 전화나 예약은 발생하지 않습니다.</p>
+<div id="choices"></div>
+<details id="extra"><summary>추가 시나리오 · 미응답, 임박 예약, 시스템 점검</summary><div id="extraChoices"></div></details>
+<div class="sim" id="sim" tabindex="-1">
 <div class="side"><div id="customerPanel"><b><svg><use href="#ic-smartphone"/></svg> 고객 앱</b><div class="ticket"><small>9월 20일 · 오후 7시</small><strong>그린스크린골프</strong><span>3명 · 18홀</span><div id="appStatus" role="status"></div><small id="appLine"></small></div></div>
-<strong id="caseName"></strong><div id="ab"><button onclick="scenario(2)">개선 전</button><button onclick="scenario(3)">개선 후</button></div><p id="policy"></p><button class="light" id="auto">자동 시연</button> <button class="light" id="reset">초기화</button></div>
-<div id="ops" hidden><div class="opsTag">운영 모니터링 · 가상 데이터</div><div id="queue"></div><h3 id="opsTitle"></h3><p id="opsText" aria-live="polite"></p><button id="opsNext"></button><a id="fieldLink" href="#field">실제 장애 해결 과정 보기</a></div><div id="dock"><div class="device"><div class="modebar"><span id="attempt"></span><button id="audio">음성 켜기</button></div><h3>김캐디</h3><div id="meter"></div><div id="say" aria-live="polite"></div><div id="keys"></div><div id="push" role="status"></div></div></div><div class="side"><h3>운영팀 처리 기록</h3><ol id="log"></ol><hr><small id="resultLabel">고객 앱</small><h3 id="customer"></h3><p id="tip"></p></div>
-</div><small id="voiceNote">안내 음성은 유나로 고정됩니다. 기기에서 유나를 지원하지 않으면 자막으로 진행됩니다.</small></div></section>
+<strong id="caseName" tabindex="-1"></strong><div id="ab"><button onclick="scenario(2)">개선 전</button><button onclick="scenario(3)">개선 후</button></div><p id="policy"></p><button class="light" id="auto">자동 시연</button> <button class="light" id="reset">처음부터</button></div>
+<div id="ops" hidden><div class="opsTag">운영 모니터링 · 가상 데이터</div><div id="queue"></div><div id="dual"></div><h3 id="opsTitle"></h3><p id="opsText" aria-live="polite"></p><button id="opsNext"></button><a id="fieldLink" href="#field">실제 장애 해결 과정 보기</a></div><div id="dock"><div class="device"><div class="modebar"><span id="attempt"></span><button id="audio">음성 켜기</button></div><h3>김캐디</h3><div id="meter"></div><div id="say" aria-live="polite"></div><div id="mobileStatus" role="status"></div><div id="keys"></div><div id="push" role="status"></div></div></div><div class="side"><h3>운영팀 처리 기록</h3><ol id="log" tabindex="0" aria-label="진행 이력"></ol><hr><small id="resultLabel">고객 앱</small><h3 id="customer"></h3><p id="tip"></p></div>
+</div>
+<div id="insight" hidden aria-live="polite"><div><b id="lesson"></b><p id="whyThis"></p></div><button id="continue"></button></div>
+<small id="voiceNote">유나 음성을 지원하지 않는 기기에서는 자막으로 진행됩니다. 통화 중 키보드 숫자키도 사용할 수 있습니다.</small>
+</div></section>
 <section id="field"><div class="wrap">
-<div class="label">FIELD TEST · 현장 검증</div>
-<h2>왜 일부 매장에서만 IVR이 작동하지 않았을까요?</h2>
-<p class="lead">처음에는 매장에서 전화를 잘못 조작했을 가능성을 생각했습니다. 그런데 제가 직접 테스트하자 같은 문제가 발생했습니다. 원인을 확인하기까지 몇 주가 걸렸습니다.</p>
-<div class="fieldGrid"><div>
-<h3>매장에 직접 찾아가 확인한 것</h3>
-<p>김캐디 내부 시스템과 통신망, 문제가 생긴 매장들의 공통 조건, 오래된 전화기까지 하나씩 확인했습니다. 매장에 직접 찾아가 실제로 쓰는 전화기로 테스트했습니다.</p>
-<h3>솔루션사와 함께 장애를 재현했습니다</h3>
-<p>문제가 발생한 매장과 솔루션사를 연결해 함께 전화를 걸어 봤습니다. 솔루션사는 실제 통화에서 문제를 재현한 뒤 자사 솔루션에 원인이 있음을 확인하고 오류를 수정했습니다.</p>
-</div><div class="evidence">
-<b>원인을 좁혀 간 과정</b>
-<ol><li><b>매장 조작</b>직접 테스트해 동일한 현상 재현</li>
-<li><b>내부 시스템과 통신망</b>김캐디 시스템과 통신사 측 문제 여부 확인</li>
-<li><b>매장 조건과 단말기</b>매장별 공통점 확인 및 현장 전화 테스트</li>
-<li><b>외부 솔루션</b>매장과 솔루션사 공동 테스트로 원인 확인 및 수정</li></ol></div></div>
-<aside><b>조사 중에도 예약은 계속 들어왔습니다</b>바로 복구하기 어려울 때는 운영팀이 직접 매장에 전화해 수락 여부를 확인하고 결과를 입력했습니다. 이 대응이 계속 필요하다면 전면 전환 후에도 같은 업무에 인력을 투입해야 했습니다. 매장도 예약마다 불편을 겪으면 김캐디 이용을 중단할 수 있다고 봤습니다.</aside>
-<button onclick="pick(4)">운영팀 장애 대응 체험</button>
-</div></section>
-<section id="roll"><div class="wrap"><div class="label">QUALITY CONTROL</div><h2>수락할 때 한 번 더 묻는 이유</h2>
-<p>잘못 누른 수락 한 번으로 고객은 예약이 확정됐다고 믿고 매장을 방문할 수 있습니다. 파일럿에서 이 문제를 발견해 수락에만 재확인 단계를 넣었습니다. 거절 사유나 대체 시간은 전화에서 묻지 않았습니다.</p>
-<div class="actions"><a href="#sim" class="btn light" onclick="scenario(2)">개선 전 체험</a><a href="#sim" class="btn" onclick="scenario(3)">개선 후 체험</a></div>
-<details><summary>솔루션 업데이트로 발신이 중단될 때</summary><p>예약 유입이 적은 시간대로 작업 일정을 조율하고, 점검 중에는 운영팀이 직접 매장에 전화해 누락을 줄였습니다.</p></details>
-<h2>약 6천 개 입점 매장에 단계적으로 적용</h2><p>2025년 8월 20일부터 9월 22일까지 전환했습니다. 결제액 규모별로 매장을 선정해 음성 안내에 대한 의견을 듣고, 매주 예약 성공률과 운영 이슈를 확인하며 약 20%씩 적용 범위를 넓혔습니다.</p>
-<div id="blocks"></div><input type="range" aria-label="전환 단계 예시" id="stage" min="0" max="5" value="3"><h3 id="scope"></h3><small>슬라이더는 주별 실제 집계 대신 확대 방식을 보여주는 예시입니다. 100%는 전화 확인 대상 업무의 전환 범위입니다.</small>
-</div></section>
-<section id="results"><div class="wrap"><div class="label">IMPACT</div><h2>운영 비용과 시간대별 성과</h2>
-<div class="totals"><div>연간 환산 절감액<b><span data-count="17600">17,600</span>만 원</b><small>월평균 약 1,467만 원</small></div><div>운영 비용 절감률<b><span data-count="88">88</span>%</b><small>기존 인력 운영비 기준</small></div><div>미운영 시간대 성공률 개선<b>+<span data-count="20">20</span>%p</b><small>50%에서 70%로 상승</small></div></div><div class="cols"><div><h3>연간 환산 운영 비용</h3><div class="bar" style="--n:100%">기존 인력 운영비 약 2억 원</div><div class="bar blue" style="--n:12%">IVR 통화료 약 2,400만 원</div></div><div><h3>담당자 미운영 시간대 예약 성공률</h3><div class="bar" style="--n:50%">도입 전 50%</div><div class="bar blue" style="--n:70%">도입 후 70%</div></div></div>
-<h3>비용을 줄인 뒤에도 서비스 품질을 확인했습니다</h3>
-<p>SQL과 Superset으로 아래 세 지표를 추적했습니다. 예약 성공률이 20%p 오른 범위는 기존 담당자가 근무하지 않았던 시간대입니다.</p>
-<dl class="checks"><div><dt>전체 예약 성공률</dt><dd>전환 이후에도 예약이 정상적으로 확정되는지 확인했습니다.</dd></div><div><dt>IVR 응답률</dt><dd>매장 연결에 문제가 생기거나 응답이 줄어드는지 살폈습니다.</dd></div><div><dt>예약 결제액</dt><dd>업무 전환이 기존 거래에 미치는 영향을 점검했습니다.</dd></div></dl>
-<details><summary>지표 산출 근거</summary><p>연간 인력 운영비 약 2억 원에서 통화료 약 2,400만 원을 뺀 차액은 약 1억 7,600만 원으로, 기존 비용의 88%입니다. 개발비 등은 포함하지 않았습니다. 미운영 시간대의 성공률 차이는 70%에서 50%를 뺀 20%p입니다.</p></details>
+<div class="label">04 &nbsp; / &nbsp; FIELD TEST</div>
+<h2>일부 매장에서는 IVR이 작동하지 않았습니다</h2>
+<p>처음엔 매장에서 번호를 잘못 눌렀을 가능성을 생각했습니다. 그런데 제가 직접 테스트해도 같은 문제가 생겼습니다. 원인을 찾는 데 몇 주가 걸렸고, 그동안에도 예약은 계속 들어왔습니다.</p>
+<div class="lanes">
+<article><h3><svg><use href="#ic-phone-incoming"/></svg>예약을 놓치지 않기 위한 대응</h3><ol>
+<li><b>장애 확인</b>운영팀이 발신 기록을 확인하고 매장 미응답과 연결 장애를 구분했습니다.</li>
+<li><b>직접 전화</b>복구가 늦어지면 운영팀이 매장에 직접 전화해 예약 가능 여부를 물었습니다.</li>
+<li><b>결과 입력</b>매장의 답변을 시스템에 입력해 고객이 평소처럼 앱에서 확인하게 했습니다.</li>
+</ol><strong>고객에게 예약 결과 전달</strong></article>
+<article><h3><svg><use href="#ic-unplug"/></svg>반복되는 장애 해결</h3><ol>
+<li><b>원인 추적</b>김캐디 내부 시스템과 통신사 측 문제 여부, 매장별 공통 조건을 하나씩 확인했습니다.</li>
+<li><b>매장 방문</b>전화기 노후 여부도 확인하기 위해 매장을 직접 찾아가 실제 사용 중인 전화기로 테스트했습니다.</li>
+<li><b>공동 테스트</b>해당 매장과 솔루션사를 연결했습니다. 솔루션사는 실제 통화로 오류를 재현하고 자사 솔루션을 수정했습니다.</li>
+</ol><strong>IVR 정상 작동 확인</strong></article>
+</div>
+<div class="reason"><p>원인을 해결하지 못하면 전면 도입 후에도 사람이 계속 개입해야 했습니다. 예약이 번거로워진 매장이 서비스를 떠날 위험도 있었습니다.</p><button onclick="pick(4)">장애 대응 체험 →</button></div>
+<div class="quality"><div><h3>수락에만 재확인 절차를 넣은 이유</h3>
+<p>파일럿에서 매장이 실수로 1번을 눌러도 예약이 확정되는 문제를 발견했습니다. 고객이 확정 안내를 믿고 헛걸음하지 않도록 수락만 한 번 더 확인했습니다. 거절은 한 번의 입력으로 끝냈습니다.</p></div>
+<div class="actions"><button class="light" onclick="scenario(2)">개선 전 체험</button><button onclick="scenario(3)">개선 후 체험</button></div></div></div></section>
+<section id="roll"><div class="wrap">
+<div class="label">05 &nbsp; / &nbsp; ROLLOUT</div>
+<h2>약 6천 개 입점 매장을 대상으로 단계적 도입</h2>
+<div class="context"><div><b>2025.08.20 – 09.22 &nbsp;·&nbsp; 전환 기간</b>
+<p>결제액 규모별로 매장을 선정해 음성 안내에 대한 의견을 들었습니다. 매주 예약 성공률과 운영 이슈를 확인하며 적용 범위를 약 20%씩 넓혔습니다.</p>
+<p>자동 발신이 중단되는 업데이트는 예약이 적은 시간대로 조율하고 점검 중에는 운영팀이 직접 전화했습니다.</p><button class="light" onclick="pick(5)">점검 대응 체험 →</button></div>
+<div class="ramp"><small>적용 범위 예시 · 슬라이더로 단계별 보기</small>
+<div id="blocks"></div><input type="range" aria-label="전환 단계 예시" id="stage" min="0" max="5" value="5"><h3 id="scope"></h3><small>주별 실제 집계가 아닙니다. 100%는 전화 확인이 필요했던 업무의 전환 범위입니다.</small>
+</div></div></div></section>
+<section id="results"><div class="wrap"><div class="label">06 &nbsp; / &nbsp; IMPACT</div>
+<h2>전화 예약 운영비를 88% 줄였습니다</h2>
+<div class="formula"><div>기존 인력 운영비<b>약 2억 원</b></div><i>−</i><div>IVR 통화료<b>약 2,400만 원</b></div><i>=</i><div>연간 환산 절감액<b>약 1.76억 원</b></div></div>
+<small>두 비용의 차이를 연간으로 환산했습니다. 월평균 약 1,467만 원이며 개발비 등은 제외했습니다.</small>
+<div class="impactGrid">
+<div><h3>도입 전후 직접 확인한 변화</h3>
+<table class="change"><thead><tr><th>구분</th><th>도입 전</th><th>도입 후</th></tr></thead><tbody>
+<tr><th>예약 확인</th><td>외부 담당자 <span style="white-space:nowrap">10여 명</span></td><td>IVR 자동 발신</td></tr>
+<tr><th>연간 환산 비용</th><td>약 2억 원</td><td>약 2,400만 원</td></tr>
+<tr><th>확인 가능 시간</th><td>담당자 근무시간</td><td>24시간</td></tr>
+<tr><th>담당자 부재 시간대 성공률</th><td>50%</td><td>70% (+20%p)</td></tr>
+<tr><th>인력 관리</th><td>외부 담당자 직접 관리</td><td>상시 관리 부담 해소</td></tr></tbody></table>
+</div>
+<div><h3>도입 후 추적한 지표 <small>SQL · Superset</small></h3>
+<dl class="checks">
+<dt>전체 예약 성공률</dt><dd>전환 후에도 기존 예약 품질이 유지되는가?</dd>
+<dt>IVR 응답률</dt><dd>특정 매장이나 환경에서 연결 문제가 발생하는가?</dd>
+<dt>예약 결제액</dt><dd>처리 방식 변경이 거래에 영향을 주는가?</dd>
+<dt>담당자 부재 시간대 예약 성공률</dt><dd>기존 운영 공백이 줄었는가?</dd></dl>
+<small>20%p 상승은 기존 담당자가 근무하지 않던 시간대에 한정됩니다.</small></div></div>
+<details><summary>비용과 예약 성공률을 그래프로 비교하기</summary><div class="cols"><div><h3>연간 환산 운영 비용</h3><div class="bar" style="--n:100%">기존 인력 운영비 약 2억 원</div><div class="bar blue" style="--n:12%">IVR 통화료 약 2,400만 원</div></div><div><h3>담당자 미운영 시간대 예약 성공률</h3><div class="bar" style="--n:50%">도입 전 50%</div><div class="bar blue" style="--n:70%">도입 후 70%</div></div></div></details>
 <details><summary>비용 절감액 직접 계산하기</summary><form id="calc"><label>연간 인력 운영비 (만 원)<input type="number" min="0" value="20000"></label><label>연간 통화료 (만 원)<input type="number" min="0" value="2400"></label><label>추가 비용 가정 (만 원)<input type="number" min="0" value="0"></label><output id="saving"></output><button type="reset" class="light">기본값 복원</button></form><small>가상 계산입니다. 프로젝트의 환산 절감액은 기존 인력 운영비와 통화료의 차이이며 개발비 등은 포함하지 않았습니다.</small></details>
 </div></section>
-<section id="role"><div class="wrap"><div class="label">MY ROLE</div><h2>하윤택 · 운영팀 리드</h2><p>3명으로 구성된 운영팀을 이끌며 외부 예약 담당자 10여 명을 관리했습니다. 비용과 실패 데이터를 분석해 전환을 제안하고, 매장 인터뷰와 파일럿을 진행했습니다. 개발 조직과 외부 솔루션사 사이에서 일정과 미해결 이슈를 조율하고 도입 이후의 지표까지 확인했습니다.</p><h3>전면 전환의 기준</h3><p>매장이 전화를 받지 않은 경우와 전화가 도착하지 않은 경우는 기록상 비슷해도 대응은 전혀 다릅니다. 이번 경험을 통해 자동화한 업무가 현장에서 제대로 끝나는지 확인하고, 실패했을 때 누가 어떻게 이어받을지까지 정하는 것이 운영 리더의 역할임을 배웠습니다.</p><a class="btn" href="#top">처음으로</a></div></section></main>
+<section id="role"><div class="wrap"><div class="label">07 &nbsp; / &nbsp; REFLECTION</div>
+<h2>전화를 받지 않은 것과<br><em>전화가 도착하지 않은 것</em>은 다릅니다.</h2>
+<p>기록상 비슷한 실패도 현장에서 확인한 원인은 달랐습니다. 매장이 받지 않은 전화라면 다시 걸 수 있지만, 전화 자체가 도착하지 않았다면 기다려도 매장은 예약을 알 수 없습니다.</p>
+<p>매장을 직접 찾아가 솔루션사와 문제를 재현하면서 배웠습니다. 자동화한 업무가 현장에서 제대로 끝나는지 확인하고, 예외가 생겼을 때 누가 어떻게 이어받을지 정하는 일까지 운영 리더의 몫입니다.</p>
+<div class="sign"><b>하윤택 <small>Operations Team Lead</small></b><a class="btn light" href="#top">처음으로 ↑</a></div></div></section></main>
 <a class="btn mobileCTA" href="#demo">IVR 직접 체험하기</a>
 <dialog id="instant" aria-label="첫 화면 전화 체험"><button class="close" onclick="document.querySelector('#instant').close()">체험 닫기</button><div id="portal"></div></dialog>
-<dialog id="slides" aria-label="프로젝트 발표"><small id="counter"></small><h2 id="headline"></h2><div id="chart"></div><p id="story"></p><div class="actions"><button id="prev">이전</button><button id="next">다음</button><button class="light" id="timer">멈춤</button><button class="light" id="closeSlides">닫기</button></div></dialog><script src="app.js"></script></body></html>
+<dialog id="slides" aria-labelledby="headline">
+<div class="slideTools"><small id="counter"></small><button class="light" id="listToggle" aria-expanded="false" aria-controls="slideList">목차</button><button class="light" id="full">전체 화면</button><button class="light" id="closeSlides">닫기</button></div>
+<div class="rail"><div id="railFill"></div></div>
+<div id="slideList" hidden></div>
+<div id="slideBody" aria-live="polite"><h2 id="headline"></h2><div id="chart"></div><p id="story"></p></div>
+<div class="slideFooter"><button class="light" id="prev">이전</button><button class="light" id="timer">멈춤</button><button id="next">다음</button></div>
+</dialog><script src="app.js?v=5"></script></body></html>
