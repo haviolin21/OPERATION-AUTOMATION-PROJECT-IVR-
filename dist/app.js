@@ -26,8 +26,7 @@ function manual(i){
 }
 $('#restartManual').onclick=()=>manual(0);manual(0)
 const issueRows=[['R-1024','가람스크린','확정'],['R-1025','새봄골프','응답 대기'],['R-1026','그린스크린골프','연결 실패'],['R-1027','한빛스크린','확정'],['R-1028','하늘골프','연결 실패']]
-let activeRow=2
-const work=new Map()
+let activeRow=2,work=new Map()
 const rowState=i=>work.get(i)??0
 const outageLabels=['연결 실패','원인 확인','확인 요청','직접 전화','결과 입력','공동 검증','연결 복구']
 function queueView(){
@@ -81,39 +80,69 @@ const cases=[
  ['unplug','연결 장애','운영팀의 직접 대응','운영팀이 장애를 발견하고 복구 전까지 예약을 직접 처리한 사례입니다.'],
  ['wrench','시스템 점검','운영팀의 점검 대응','업데이트로 발신이 중단될 때의 대응 과정입니다.']]
 let m=0,improved=true,tries=1,state='',auto=false,job,clockJob,sound=false,token=0,phrase=''
-const visited=new Set(), variant=new Set()
+let visited=new Set(),variant=new Set()
 const phone=$('.device'),modal=$('#instant'),keys=$('#keys'),synth=window.speechSynthesis
-let yuna=null
+const practice=$('#practice')
+// Only map exact prompts to cleared Yuna recordings, when available.
+// Unmapped prompts use the device's Yuna voice or the on-screen transcript.
+const yunaClips=Object.freeze({})
+let yuna=null,clip=null
 function listVoices(){
  const available=(synth?.getVoices()||[]).filter(v=>/^ko/i.test(v.lang)&&/유나|yuna/i.test(v.name+' '+v.voiceURI))
  yuna=available.find(v=>/^(유나|yuna)$/i.test(v.name))||available[0]||null
- if(!yuna){sound=false;silence()}
+ if(!yuna&&!Object.keys(yunaClips).length){sound=false;silence()}
  soundUI()
 }
 $('#meter').innerHTML=$('.voice').innerHTML
-function silence(){token++;synth?.cancel();phone.classList.remove('speaking')}
+function silence(){
+ token++
+ if(clip){clip.onended=clip.onerror=null;clip.pause();clip=null}
+ synth?.cancel()
+ phone.classList.remove('speaking')
+}
 function narrate(){
- silence();if(!sound||!synth||!yuna||!phrase||m>=4)return
- const current=token,u=new SpeechSynthesisUtterance(phrase.replaceAll('0번','영 번').replaceAll('1번','일 번').replaceAll('2번','이 번').replaceAll('18홀','십팔 홀').replace('9월 20일 오후 7시','구월 이십일, 오후 일곱 시'))
- u.lang='ko-KR';u.rate=.96;u.pitch=1
- u.voice=yuna
- u.onstart=()=>{if(current===token)phone.classList.add('speaking')}
- u.onend=()=>{if(current===token)phone.classList.remove('speaking')}
- u.onerror=()=>{if(current===token){sound=false;phone.classList.remove('speaking');$('#audio').textContent='자막 모드'}}
- synth.speak(u)
+ silence();soundUI()
+ if(!sound||!phrase||m>=4)return
+ const current=token
+ const start=()=>{if(current===token)phone.classList.add('speaking')}
+ const end=()=>{if(current===token)phone.classList.remove('speaking')}
+ const captions=()=>{if(current===token){end();sound=false;soundUI();$('#audio').textContent='자막 모드'}}
+ function nativeVoice(){
+   if(current!==token)return
+   if(!synth||!yuna){end();return}
+   const u=new SpeechSynthesisUtterance(phrase.replaceAll('0번','영 번').replaceAll('1번','일 번').replaceAll('2번','이 번').replaceAll('18홀','십팔 홀').replace('9월 20일 오후 7시','구월 이십일, 오후 일곱 시'))
+   u.lang='ko-KR';u.rate=.96;u.pitch=1;u.voice=yuna
+   u.onstart=start;u.onend=end;u.onerror=captions
+   synth.speak(u)
+ }
+ if(!yunaClips[phrase])return nativeVoice()
+ const recording=clip=new Audio(yunaClips[phrase])
+ const fallback=()=>{if(clip===recording){clip=null;recording.pause();nativeVoice()}}
+ recording.onended=end;recording.onerror=fallback
+ recording.play().then(start,fallback)
 }
-
 function soundUI(){
- const b=$('#audio')
- b.disabled=!yuna
- b.innerHTML=icon(sound?'volume-2':'volume-x')+(yuna?(sound?'유나 음성 끄기':'유나 음성 켜기'):'자막 모드')
- b.title=yuna?'김캐디 IVR 안내 음성 · 유나':'이 기기에서는 유나 음성을 사용할 수 없습니다.'
+ const b=$('#audio'),available=!!yuna||Object.keys(yunaClips).length>0
+ b.disabled=!available
+ b.setAttribute('aria-pressed',String(sound))
+ b.innerHTML=icon(sound?'volume-2':'volume-x')+(available?(sound?'유나 음성 끄기':'유나 음성 켜기'):'자막 모드')
+ b.title=available?'김캐디 IVR 안내 음성 · 유나':'이 기기에서는 유나 음성을 사용할 수 없습니다.'
 }
-$('#audio').onclick=()=>{sound=!!yuna&&!sound;soundUI();narrate()}
+$('#audio').onclick=()=>{sound=!sound;narrate()}
 listVoices();synth?.addEventListener('voiceschanged',listVoices)
 function tone(k){if(!sound||!window.AudioContext)return;ac??=new AudioContext();let i='123456789*0#'.indexOf(k);for(let hz of [[697,770,852,941][Math.floor(i/3)],[1209,1336,1477][i%3]]){let o=ac.createOscillator(),v=ac.createGain();o.frequency.value=hz;v.gain.value=.035;o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+.12)}}
 let ac
 const core=[0,1,4], extras=[2,3,5]
+function recovery(){
+ const failed=issueRows.flatMap(([, ,status],i)=>status==='연결 실패'?[i]:[])
+ const count=failed.filter(i=>rowState(i)===outage.length-1).length
+ return {count,label:count===failed.length?'✓ 전체 해결':count+'/'+failed.length+' 해결'}
+}
+function badge(i){
+ const status=i===4?recovery():null
+ const label=status?(status.count?status.label:''):visited.has(i)?'✓ 완료':''
+ return label?'<small class="badge">'+label+'</small>':''
+}
 function drawCases(){
  function buttons(parent,indices){
    indices.forEach((i,k)=>{
@@ -125,7 +154,7 @@ function drawCases(){
       parent.append(b)
     }
     b.setAttribute('aria-pressed',i===m)
-    b.innerHTML=icon(ic)+'<span>'+(core.includes(i)?'0'+(k+1)+' &nbsp; ':'')+t+'<small>'+sub+'</small></span>'+(visited.has(i)?'<small class="badge">✓ 완료</small>':'')
+    b.innerHTML=icon(ic)+'<span>'+(core.includes(i)?'0'+(k+1)+' &nbsp; ':'')+t+'<small>'+sub+'</small></span>'+badge(i)
    })
  }
  buttons($('#choices'),core);buttons($('#extraChoices'),extras)
@@ -157,6 +186,7 @@ function focusAction(){
 function screen(s,t,actions=[],hint=''){
  clearInterval(clockJob);state=s;phone.dataset.state=s;$('#say').textContent=t;phrase=t;$('#tip').textContent=hint;keys.replaceChildren()
  actions.forEach(([title,f,cls])=>{let b=document.createElement('button');b.innerHTML=title;b.className=cls||'ghost';b.onclick=()=>{stop();f()};keys.append(b)})
+ $('#waitHint').hidden=s!=='wait'
  syncCustomer();narrate();if(s==='wait')focusAction()
 }
 const lessons=[
@@ -172,7 +202,8 @@ function insight(valid=true){
  const next=valid?nextCase[m]:m
  const [title,desc]=lessons[m]
  $('#lesson').textContent=title;$('#whyThis').textContent=desc
- $('#continue').textContent=next===-1?'실제 현장 사례 읽기 →':next===m?'다시 시도':'다음 체험 · '+cases[next][1]+' →'
+ $('#continue').hidden=!valid||practice.open
+ $('#continue').textContent=next===-1?'실제 현장 사례 읽기 →':'다음 체험 · '+cases[next][1]+' →'
  $('#continue').onclick=()=>next===-1?$('#field').scrollIntoView():pick(next)
  $('#insight').hidden=false
 }
@@ -187,7 +218,7 @@ function finish(result,t,hint='',event=''){
  const needCompare=m===1&&valid&&!variant.has(!improved)
  const actions=[]
  if(needCompare)actions.push([improved?'개선 전 비교':'개선 후 비교',()=>pick(1,!improved)])
- else if(valid&&!modal.open)actions.push(['다음 · '+cases[nextCase[m]][1],()=>pick(nextCase[m])])
+
  if(m===1&&!valid)hint=improved?'다시 체험에서 1번을 누른 뒤 2번으로 수락을 철회해 보세요.':'다시 체험에서 수락 1번을 눌러보세요.'
  if(!valid&&m!==1)hint=m===0?'전화 받기를 눌러 수락 또는 거절해 보세요.':'미응답을 선택해 취소 조건을 확인하세요.'
  actions.push(['다시 체험',()=>{reset();focusAction()}])
@@ -258,7 +289,11 @@ function renderOps(){
  $('#insight').hidden=true
  $('#log').replaceChildren()
  $('#dual').hidden=!outageMode
+ $('#outageCount').hidden=!outageMode
+ $('#fieldLink').hidden=!outageMode||last||practice.open
  if(outageMode){
+   drawCases()
+   $('#outageCount').textContent=recovery().label
    queueView()
    const id=issueRows[activeRow].slice(0,2).join(' · ')
    $('#policy').textContent=id+'\n매장을 바꿔도 각 처리 단계가 유지됩니다.'
@@ -275,7 +310,7 @@ function renderOps(){
    const r=$('#opsNext').getBoundingClientRect()
    if(r.bottom>innerHeight-12||r.top<75)$('#opsNext').scrollIntoView({block:'center',behavior:'instant'})
  }
- if(last){stop();visited.add(m);drawCases();insight()}
+ if(last){stop();if(!outageMode){visited.add(m);drawCases()}insight()}
 }
 function caseNext(){
  if(m===4)work.set(activeRow,(rowState(activeRow)+1)%outage.length)
@@ -288,7 +323,7 @@ function reset(restart=true){
  $('#insight').hidden=true
  $('#push').replaceChildren();$('#log').replaceChildren()
  const ops=m>=4
- $('#queue').hidden=m!==4;$('#fieldLink').hidden=m!==4;$('#customerPanel').hidden=ops
+ $('#queue').hidden=m!==4;$('#customerPanel').hidden=ops
  $('#sim').classList.toggle('internal',ops)
  $('#ops').hidden=!ops;$('#dock').hidden=ops;$('#voiceNote').hidden=ops
  $('#resultLabel').textContent=m===4?'고객 앱 · 가상 예약':'대응 상태'
@@ -296,13 +331,19 @@ function reset(restart=true){
  if(!ops){log('앱 예약 접수');log('매장 설정 시간 경과 · 미수락');call();return}
  state='case';phrase=''
  if(restart&&m===4)work.delete(activeRow)
- if(m===5)maintenanceStep=0
+ if(m===5&&restart)maintenanceStep=0
  renderOps()
 }
 function pick(i,after=false,scroll=true){
  m=i;improved=after
+ if(m===5)maintenanceStep=0
  $('#extra').open=extras.includes(i)
  reset(false)
+ if(practice.open){
+   $('#practiceArea').scrollTop=0
+   if(scroll)$('#sim').focus({preventScroll:true})
+   return
+ }
  if(scroll&&!modal.open){
    $('#sim').focus({preventScroll:true})
    $('#sim').scrollIntoView({block:'start',behavior:'instant'})
@@ -334,21 +375,101 @@ $('#auto').onclick=()=>{
 reset()
 document.addEventListener('keydown',e=>{
  if(e.repeat||e.altKey||e.ctrlKey||e.metaKey||!['input','check'].includes(state)||!/^([0-9*#])$/.test(e.key))return
- if($('#slides').open||e.target.matches('input,textarea,select,[contenteditable]'))return
+ if(($('#slides').open&&!practice.open)||e.target.matches('input,textarea,select,[contenteditable]'))return
  const r=phone.getBoundingClientRect()
  if(!modal.open&&(r.top>=innerHeight||r.bottom<=74||menu.getAttribute('aria-expanded')==='true'))return
  e.preventDefault();stop();tone(e.key);press(e.key)
 })
-const stage=$('#stage');stage.oninput=()=>{$('#blocks').innerHTML=Array.from({length:100},(_,i)=>'<b class="'+(i<stage.value*20?'active':'')+'"></b>').join('');$('#scope').textContent=stage.value==0?'파일럿 · 매장 인터뷰와 음성 안내 테스트':stage.value==5?'100% · 전면 전환 후 품질 모니터링':stage.value*20+'% · 예약 성공률과 운영 이슈 점검'};stage.oninput()
-const amounts=all('#calc input[type=number]')
+// Percentages illustrate review questions, not a dated rollout log.
+const rollout=[
+ ['파일럿','매장이 안내를 듣고 바로 답할 수 있을까?','매장에 어떤 정보가 필요한지 묻고 실제 전화로 안내 순서와 번호 입력을 점검합니다.'],
+ ['초기 적용','예약 정보를 정확히 전달했을까?','날짜, 시간, 인원, 홀 수가 또렷하게 들리는지 확인합니다. 놓친 정보는 0번으로 다시 들을 수 있습니다.'],
+ ['오입력 점검','한 번 잘못 누르면 어떻게 될까?','수락 후 한 번 더 확인합니다. 재확인에서 2번을 누르면 고객에게 확정 알림이 가지 않는지 살핍니다.'],
+ ['적용 확대','예약 실패가 늘고 있지 않을까?','예약 성공률과 IVR 응답률을 살피고, 실패한 건은 매장이 받지 않은 경우와 연결 자체가 실패한 경우로 나눠 확인합니다.'],
+ ['예외 대응','자동 발신이 멈추면 누가 처리할까?','장애가 생기면 운영팀이 예약을 직접 처리하고 솔루션사의 복구를 확인할 수 있는지 점검합니다.'],
+ ['전면 전환','기존 담당자의 업무를 모두 넘길 수 있을까?','매장 응답이 고객 앱에 반영되는 과정과 예외 대응을 확인한 뒤 전화 확인 대상 업무를 IVR로 전환합니다.'],
+ ['도입 이후','자동화 후에도 예약 품질이 유지될까?','SQL과 Superset으로 전체 예약 성공률, IVR 응답률과 결제액을 추적하고 기존 담당자 부재 시간대의 성과를 따로 살핍니다.']
+]
+const stage=$('#stage')
+function renderStage(){
+ const n=Number(stage.value),[label,question,answer]=rollout[n],pct=Math.min(100,n*20)
+ $('#blocks').innerHTML=Array.from({length:100},(_,i)=>'<b class="'+(i<pct?'active':'')+'"></b>').join('')
+ $('#stageTitle').textContent=(n+1)+' / '+rollout.length+'　'+label
+ $('#scope').textContent=n===0?'전환 전':n===6?'전환 후':'적용 '+pct+'%'
+ $('#stageQuestion').textContent=question
+ $('#stageAnswer').textContent=answer
+ stage.setAttribute('aria-valuetext',label+' · '+$('#scope').textContent)
+ $('#stagePrev').disabled=n===0
+ $('#stageNext').disabled=n===rollout.length-1
+}
+$('#stagePrev').onclick=()=>{stage.stepDown();renderStage()}
+$('#stageNext').onclick=()=>{stage.stepUp();renderStage()}
+stage.oninput=renderStage
+renderStage()
+
+const amounts=all('#calc input[type=text]')
+function whole(el){
+ const value=el.value.trim()
+ if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(value))return NaN
+ const n=Number(value.replaceAll(',',''))
+ return Number.isSafeInteger(n)&&n<=Number.MAX_SAFE_INTEGER/2?n:NaN
+}
+function formatInput(el){
+ const n=whole(el)
+ if(!Number.isFinite(n))return
+ const prefix=el.value.slice(0,el.selectionStart).replaceAll(',','')
+ const value=n.toLocaleString('ko-KR')
+ if(value===el.value)return
+ el.value=value
+ if(el===document.activeElement){
+   let cursor=0,count=0
+   while(count<prefix.length&&cursor<value.length)if(value[cursor++]!==',')count++
+   el.setSelectionRange(cursor,cursor)
+ }
+}
 const ranges=amounts.map((el,i)=>{
- const r=document.createElement('input');r.type='range';r.min=el.min=i?0:1;r.max=i?20000:50000;r.step=1;r.setAttribute('aria-label',el.parentElement.textContent+' 조절');el.step=1;el.parentElement.after(r);let group=document.createElement('div');r.after(group);group.append(el.parentElement,r);r.oninput=()=>{el.value=r.value;calculate()};el.oninput=calculate;return r
+ const r=document.createElement('input')
+ r.type='range';r.min=i?0:1;r.step=1
+ r.setAttribute('aria-label',el.parentElement.textContent+' 조절')
+ const group=document.createElement('div')
+ el.parentElement.after(group)
+ group.append(el.parentElement,r)
+ r.oninput=()=>{el.value=r.value;calculate()}
+ el.onkeydown=e=>{
+   if(e.key==='Backspace'&&el.selectionStart===el.selectionEnd&&el.value[el.selectionStart-1]===',')
+      el.setSelectionRange(el.selectionStart-1,el.selectionStart-1)
+ }
+ el.oninput=e=>{
+   if((e?.inputType==='insertText'||e?.inputType?.startsWith('delete'))&&/^[0-9,]+$/.test(el.value)&&e.data!==','){
+     const pos=el.value.slice(0,el.selectionStart).replaceAll(',','').length
+     el.value=el.value.replaceAll(',','')
+     el.setSelectionRange(pos,pos)
+   }
+   calculate()
+ }
+ return r
 })
 function calculate(){
- let [a,b,c]=amounts.map((el,i)=>{ranges[i].max=Math.max(el.valueAsNumber||0,i?20000:50000);ranges[i].value=el.value;return el.valueAsNumber}),d=a-b-c
- $('#saving').textContent=a>0&&b>=0&&c>=0?'연간 '+(d<0?'추가 비용 ':'절감액 ')+formatMoney(Math.abs(d))+'  ·  '+Math.abs(100*d/a).toFixed(1)+'% '+(d<0?'증가':'절감'):'인력 운영비는 양수로, 나머지는 0 이상 입력해주세요.'
+ const values=amounts.map((el,i)=>{
+  const n=whole(el),valid=Number.isFinite(n)&&n>=Number(ranges[i].min)
+  el.setAttribute('aria-invalid',!valid)
+  if(valid){
+   formatInput(el);ranges[i].max=Math.max(n,i?20000:50000)
+   ranges[i].value=n;ranges[i].setAttribute('aria-valuetext',formatMoney(n))
+  }
+  return valid?n:NaN
+ })
+ const [a,b,c]=values,d=a-b-c,output=$('#saving')
+ if(!Number.isFinite(d)){output.textContent='만 원 단위의 정수로 입력해 주세요. 인력 운영비는 1 이상, 나머지는 0 이상입니다.';return}
+ if(!d){output.textContent='기존 운영 비용과 동일합니다.';return}
+ const pct=Math.abs(d)*100/a
+ const rate=pct<0.1?'0.1% 미만':pct.toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%'
+ output.textContent='연간 '+(d<0?'추가 비용 ':'절감액 ')+formatMoney(Math.abs(d))+'  ·  '+rate+(d<0?' 증가':' 절감')
 }
-$('#calc').onreset=()=>setTimeout(calculate);$('#calc').onsubmit=e=>e.preventDefault();calculate()
+$('#calc').onreset=()=>setTimeout(calculate)
+$('#calc').onsubmit=e=>e.preventDefault()
+calculate()
+
 function formatMoney(n){
  const rest=n%10000
  return (n>=10000?Math.floor(n/10000)+'억 ':'')+(rest||n===0?rest.toLocaleString('ko-KR')+'만 ':'')+'원'
@@ -366,18 +487,58 @@ const chapters={
  quality:['오입력과 연결 장애에 대응한 방법','잘못 누른 수락은 재확인 단계에서 철회할 수 있게 했습니다. 일부 매장에서 발생한 장애는 직접 방문하고 솔루션사와 함께 재현해 해결했습니다.',[['shield-check','수락 재확인'],['phone-incoming','예약 직접 처리'],['store','현장 재현'],['circle-check','솔루션 수정']]],
  roll:['2025년 8월 20일부터 9월 22일까지','약 6천 개 입점 매장을 대상으로 매주 예약 성공률과 이슈를 확인하며 적용 범위를 넓혔습니다. 전면 전환 이후에도 SQL과 Superset으로 응답률과 결제액을 점검했습니다.','ramp'],
  results:['운영비 88% 절감과 예약 공백 개선','연간 인력 운영비와 IVR 통화료의 차액은 약 1.76억 원입니다. 개발비 등은 제외했습니다. 성공률이 20%p 오른 범위는 기존 담당자가 근무하지 않던 시간대입니다.','bars'],
- reflection:['미응답과 연결 장애는 대응이 다릅니다','매장이 받지 않으면 다시 걸 수 있지만, 전화가 도착하지 않으면 운영팀이 개입해야 합니다. 자동화한 업무가 현장에서 끝나는지 확인하고 누가 이어받을지 정하는 일까지 제 역할이었습니다.',[['timer-reset','미응답은 재발신'],['user-round','장애는 직접 대응'],['audio-lines','복구 확인']]]
+ reflection:['미응답과 연결 장애는 대응이 다릅니다','매장이 받지 않으면 다시 걸 수 있지만, 전화가 도착하지 않으면 운영팀이 개입해야 합니다. 자동화한 업무가 현장에서 끝나는지 확인하고 누가 이어받을지 정하는 일까지 제 역할이었습니다.',[['timer-reset','미응답은 재발신'],['user-round','장애는 직접 대응'],['audio-lines','복구 확인']]],
+ closing:['질문을 받겠습니다','운영팀 리드로 자동화를 제안하고 매장 인터뷰, 정책 설계, 현장 검증과 전면 전환을 주도했습니다.','closing']
 }
 const brief=['impact','cost','owner','flow','quality','results']
-const longForm=['cost','owner','decision','flow','safeguards','retries','field','roll','results','reflection']
+const longForm=['cost','owner','decision','flow','safeguards','retries','field','roll','results','reflection','closing']
 const durations=[8,10,10,10,12,10]
 let deck=brief,pos=0,running=false,frame,elapsed=0,started=0,ownFull=false
 const duration=()=>durations[pos]*1000
 function drawChart(data){
+ if(data==='closing')return '<div class="closing">'+drawChart([['약 1.76억 원','연간 환산 비용 절감'],['88%','전화 예약 운영비 절감률'],['50% → 70%','담당자 미운영 시간대 예약 성공률']])+'<div class="closingSign">하윤택 <span>Operations Team Lead</span></div></div>'
  if(data==='bars')return $('#results .cols').outerHTML
  if(data==='ramp')return '<div class="stairs">'+[20,40,60,80,100].map(x=>'<b style="height:'+x+'%">'+x+'%</b>').join('')+'</div><small>전화 확인 대상 업무의 적용 범위 예시</small>'
  if(data==='flow')return '<div class="miniFlow"><div><b>기존</b>슬랙 확인 → 담당자 전화 → 결과 입력</div><div><b>도입 후</b>자동 발신 → 매장 응답 → 결과 자동 반영</div></div>'
  return '<div class="diagram">'+data.map(([k,t])=>'<div>'+(/^[a-z-]+$/.test(k)?icon(k):'<b>'+k+'</b>')+t+'</div>').join('')+'</div>'
+}
+const practiceLinks={safeguards:[1],retries:[2,3],field:[4]}
+let previousDemo
+function launchPractice(i,opener){
+ // Keep the original deck, page position and completion records while using the simulator.
+ previousDemo={m,improved,visited,variant,work,activeRow,maintenanceStep,extra:$('#extra').open,opener}
+ visited=new Set();variant=new Set();work=new Map();activeRow=2;maintenanceStep=0
+ sound=false
+ $('#simHome').style.minHeight=$('#simHome').offsetHeight+'px'
+ $('#practiceTitle').textContent=(pos+1)+' / '+deck.length+'　'+cases[i][1]+' 체험'
+ $('#practiceArea').append($('#experience'))
+ practice.showModal()
+ pick(i,false,false)
+ $('#toSlide').focus({preventScroll:true})
+}
+$('#toSlide').onclick=()=>practice.close()
+practice.onclose=()=>{
+ stop();silence();clearInterval(clockJob);sound=false
+ $('#simHome').append($('#experience'))
+ $('#simHome').style.minHeight=''
+ const {extra,opener}=previousDemo
+ ;({m,improved,visited,variant,work,activeRow,maintenanceStep}=previousDemo)
+ $('#extra').open=extra
+ reset(false)
+ previousDemo=null
+ opener.focus({preventScroll:true})
+}
+function drawPracticeLinks(){
+ const parent=$('#slideDemos')
+ const links=deck===longForm?practiceLinks[deck[pos]]:null
+ parent.replaceChildren()
+ parent.hidden=!links
+ for(const i of links||[]){
+   const b=document.createElement('button')
+   b.innerHTML=icon(cases[i][0])+cases[i][1]+' 체험'
+   b.onclick=()=>launchPractice(i,b)
+   parent.append(b)
+ }
 }
 const progress=()=>{
  const elapsedMs=elapsed+(running?performance.now()-started:0)
@@ -386,10 +547,11 @@ const progress=()=>{
 }
 function drawSlide(){
  const [title,story,data]=chapters[deck[pos]]
- $('#counter').textContent=(deck===brief?'60초 요약':'하윤택 · 발표')+'　'+(pos+1)+' / '+deck.length
+ $('#counter').innerHTML='<span>'+(deck===brief?'60초 요약':'하윤택 · 발표')+'</span> <span>'+(pos+1)+' / '+deck.length+'</span>'
  $('#headline').textContent=title
  $('#story').textContent=story
  $('#chart').innerHTML=drawChart(data)
+ drawPracticeLinks()
  $('#prev').disabled=!pos
  $('#next').textContent=pos===deck.length-1?'완료':'다음'
  $('#timer').hidden=deck!==brief
@@ -424,6 +586,7 @@ function resume(){
 }
 function showSlides(summary){
  toggleMenu(false);stop();silence();pause()
+ if(state==='wait'){clearInterval(clockJob);reset(false)}
  deck=summary?brief:longForm
  pos=elapsed=0
  slides.classList.toggle('present',!summary)

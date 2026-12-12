@@ -13,7 +13,7 @@
 .split{display:grid;grid-template-columns:54% 46%;align-items:center;min-height:clamp(520px,43vw,630px)}
 .intro{padding:48px 0;z-index:1}
 .label{letter-spacing:.12em;font-weight:750;font-size:13px}h1,h2,h3,p{margin:0}h1{font-size:clamp(40px,4.55vw,68px);line-height:1.23;letter-spacing:-.067em;margin:20px 0 22px;font-weight:800}em,i{font-style:normal}p{color:#52627b;font-size:18px;line-height:1.8;max-width:815px;margin:16px 0 26px}
-.intro p{max-width:555px}
+.intro p{max-width:555px;margin-bottom:10px}
 .actions{gap:12px;flex-wrap:wrap;margin:28px 0}
 .meta,small{font-size:14px;color:#65758e}
 .meta span{border-right:1px solid #c6d0e2;margin:0 12px}
@@ -302,7 +302,46 @@ details{border-top:1px solid #dbe5f3;padding:15px 0}
 .blue:after{background:linear-gradient(to right,#316aff var(--n),#e0e9f7 var(--n))}form{display:flex;flex-wrap:wrap;gap:16px;margin:25px 0;align-items:center}output{width:100%;color:#275ef7;font-size:24px;font-weight:bold}dialog{width:min(95%,950px);border:none;border-radius:22px;padding:6vw;color:inherit}dialog::backdrop{background:#071327e8}dialog p{font-size:clamp(18px,2vw,27px)}dialog small{color:#285ff8}
 #blocks{margin:14px 0;gap:4px}
 #blocks b{height:15px}
-#scope{font-size:18px;margin:10px 0 4px}
+#roll .context{align-items:start}
+.rollCopy b{display:flex;flex-wrap:wrap;gap:3px 12px;align-items:center}
+.rollCopy b span{font-size:16px;color:#52627b;font-weight:600}
+.rollCopy p+p{margin-bottom:20px}
+.rampTop,#stageNav{display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:700}
+#scope{color:#255fe8;font-size:17px;flex-shrink:0}
+#stage{height:24px;margin:0}
+#stageNav{margin:14px 0 12px}
+#stageNav button{width:42px;height:40px;border-radius:10px;font-size:20px;padding:0;background:#eaf1ff;color:#1b56d3}
+#stageNav button:disabled{opacity:.45}
+#stageTitle{font-size:16px;color:#2156bc}
+#stageNote{padding:15px 18px;background:#f1f6ff;border-radius:14px;margin-bottom:14px;min-height:148px}
+#stageNote h3{font-size:19px;line-height:1.45;margin:0}
+#stageNote p{margin:6px 0 0;font-size:16px;color:#3e526f}
+.ramp>small{display:block;line-height:1.55;color:#556883}
+#calc input[type=text]{cursor:text;font-size:18px;font-variant-numeric:tabular-nums}
+#calc input[aria-invalid=true]{border-color:#c53444;background:#fff5f6}
+#calc:has([aria-invalid=true]) output{font-size:17px;color:#a42130}
+#saving{overflow-wrap:anywhere}
+#waitHint{padding:8px 6px;margin:2px 0 12px;border-radius:10px;font-size:14px;color:#baffeb;background:#061c4b60}
+.device[data-state=wait] #say{min-height:0;margin-bottom:14px}
+#outageCount{font-size:14px;font-weight:700;color:#93f6df;white-space:nowrap}
+#ops .opsTag,#outageCount:not([hidden]){display:inline-block}
+#outageCount:not([hidden]){margin-left:12px}
+#demo .badge{font-size:12px!important;padding:3px 8px}
+#slideDemos{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+#slideDemos button+button{color:#184fc6;background:#e8f0ff}
+#practice{width:min(96vw,1230px);padding:0;max-height:94dvh;background:#0e2042;color:white;overflow:hidden}
+#practice[open]{display:flex;flex-direction:column}
+.practiceBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 28px;background:#172f55;flex-shrink:0}
+.practiceBar strong{font-size:18px}
+#toSlide{padding:8px 16px;flex-shrink:0;font-size:15px}
+#practiceArea{padding:0 28px 20px;overflow:auto;overscroll-behavior:contain}
+#practice .sim{margin-top:16px}
+#practice #ops p{color:#e4edff}
+.closingSign{font-size:23px;font-weight:750;margin-top:28px}
+.closingSign span{color:#52627b;font-size:17px;font-weight:500;margin-left:8px;padding-left:12px;border-left:1px solid #c7d4eb}
+.closing .diagram b{font-size:clamp(23px,3vw,35px)}
+.closing .diagram div:first-child{background:#225bef;color:white}
+.closing .diagram div:first-child b{color:white}
 .formula{display:flex;align-items:center;text-align:center;background:#112e62;color:#d5e4ff;border-radius:18px;padding:22px 24px;margin:22px 0 10px}
 .formula div{flex:1}
 .formula b{display:block;font-size:clamp(23px,2.4vw,34px);color:white;letter-spacing:-.04em}
@@ -339,6 +378,8 @@ details{border-top:1px solid #dbe5f3;padding:15px 0}
 #slides[open]{display:flex;flex-direction:column}
 #slides.present{width:min(96vw,1240px);height:min(94dvh,860px)}
 #slides.expanded,:fullscreen #slides{width:100vw;height:100dvh;max-width:100vw;max-height:100dvh;border-radius:0;padding:4vh max(4vw,calc((100vw - 1180px)/2))}
+#counter span{display:inline-block;white-space:nowrap}
+#counter span+span{margin-inline-start:5px}
 #counter{margin-right:auto;font-weight:700;font-size:16px}
 #slides button{padding:9px 16px}
 .slideFooter{justify-content:flex-end;padding-top:12px}
@@ -521,4 +562,37 @@ details{border-top:1px solid #dbe5f3;padding:15px 0}
  .device{scroll-margin-top:10px}
  #deskButtons{gap:6px}
  .tasklist b{display:block;max-width:65%}
+}
+@media(max-width:780px){
+ #slides .slideTools{flex-wrap:nowrap;gap:5px}
+ #slides .slideTools button{font-size:13px;padding:9px 8px;white-space:nowrap}
+ #slides #counter{line-height:1.4}
+ #practice{width:100vw;max-width:100vw;max-height:100dvh;border-radius:16px}
+ #practiceArea{padding:0 16px 18px}
+ .practiceBar{padding:12px 16px}
+ .practiceBar strong{font-size:15px}
+ #toSlide{font-size:14px;padding:8px 10px}
+ .closingSign{font-size:19px;margin-top:18px}
+ .closingSign span{font-size:15px}
+ .closing .diagram b{font-size:20px}
+ #stageNote{padding:14px;min-height:170px}
+ #stageNote h3{font-size:17px}
+ #stageNote p,.rampTop,#scope{font-size:15px}
+ #outageCount:not([hidden]){margin-left:6px}
+ #experience:has(#insight:not([hidden])){display:flex;flex-direction:column;gap:16px;margin-block:16px}
+ #experience:has(#insight:not([hidden])) .sim{display:contents}
+ #experience #insight{margin:0;order:1}
+ #experience .side:last-child{order:2}
+ #experience #voiceNote{order:3}
+ #continue{width:100%}
+}
+@media(max-width:365px){
+ #practiceArea{padding-inline:10px}
+ #slides .slideTools button{padding-inline:7px}
+ #slides .slideTools #counter{max-width:72px}
+ #slides #counter span+span{margin-inline-start:0}
+ #practice .qrow,#practice .qhead{font-size:12px}
+ #demo .badge{padding-inline:5px}
+ #slideDemos button{flex-grow:1}
+ #stageNote{min-height:200px}
 }
