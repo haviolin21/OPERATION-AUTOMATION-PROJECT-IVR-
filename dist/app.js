@@ -2,6 +2,57 @@ const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
 $('.wave').innerHTML=[8,15,23,14,8].map(h=>'<i style="height:'+h+'px"></i>').join('')
 $('.voice').innerHTML=Array.from({length:29},(_,i)=>'<i style="height:'+(6+Math.sin(i/29*Math.PI)**2*(16+48*Math.cos(2*i)**2))+'px;animation-delay:-'+i*.32+'s"></i>').join('')
 const icon=name=>'<svg aria-hidden="true"><use href="#ic-'+name+'"/></svg>',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
+const manualTasks=['슬랙 미수락 목록 확인','예약 정보 확인','매장에 전화','예약 내용 전달','어드민에서 수락 반영','고객 앱에서 확정 확인']
+const manualSteps=[
+ ['messages-square','Slack · 미수락 예약','매장이 설정한 시간이 지났습니다.','그린스크린골프 · 확인 대기 1건','예약 상세 열기'],
+ ['list-checks','예약 상세 · R-1026','9월 20일 오후 7시','그린스크린골프 · 3명 · 18홀','내용 확인'],
+ ['phone-incoming','매장 연락','그린스크린골프','매장 담당자에게 예약 가능 여부를 확인합니다.','가상 전화 걸기'],
+ ['audio-lines','통화 연결 · 예약 담당자','“9월 20일 오후 7시, 세 분 18홀 예약 가능하실까요?”','예약 정보를 읽고 매장에 수락 여부를 묻습니다.','예약 내용 전달'],
+ ['store','통화 완료 · 예약 관리','“네, 예약 가능합니다.”','매장은 수락했지만 고객 앱에는 아직 대기 중으로 표시됩니다.','어드민에서 예약 확정'],
+ ['bell','고객 앱 · 예약 확정','9월 20일 오후 7시 예약이 확정됐습니다.','매장이 수락한 내용을 담당자가 입력해야 고객에게 확정이 전달됐습니다.','같은 예약으로 IVR 체험']
+]
+function manual(i){
+ const [ic,head,title,desc,action]=manualSteps[i]
+ $('#tasks').innerHTML=manualTasks.map((t,j)=>'<li class="'+(j<i||i===5?'done':j===i?'current':'')+'">'+(j<i||i===5?icon('circle-check'):'<em>'+(j+1)+'</em>')+t+'</li>').join('')
+ $('#deskHead').innerHTML=icon(ic)+head+'<small>체험 '+(i+1)+' / 6</small>'
+ $('#deskBody').innerHTML='<h3>'+title+'</h3><p>'+desc+'</p>'
+ $('#deskButtons').replaceChildren()
+ for(let b of (i>0?['이전',action]:[action])){
+  let el=document.createElement('button');el.textContent=b
+  if(b==='이전')el.className='light'
+  el.onclick=()=>{if(b===action&&i===5){pick(0);return}manual(i+(b===action?1:-1))}
+  $('#deskButtons').append(el)
+ }
+}
+$('#restartManual').onclick=()=>manual(0);manual(0)
+function syncCustomer(){
+ if(m>=4)return
+ const result=$('#customer').textContent
+ $('#appStatus').textContent=result
+ $('#appStatus').className=state==='end'?(result==='예약 확정'?'accepted':'closed'):''
+ $('#appLine').textContent=state==='end'?'예약 결과가 도착했습니다.':'매장에서 예약을 확인하고 있습니다.'
+ $('#resultLabel').textContent='시스템 상태'
+ $('#customer').textContent=state==='end'?result:({ring:'매장에 발신 중',wait:'재발신 대기',input:'입력 대기',check:'수락 재확인 중'}[state]||'확인 대기')
+ if(state!=='end')$('#appStatus').textContent='예약 확인 중'
+}
+const issueRows=[['R-1024','가람스크린','확정'],['R-1025','새봄골프','응답 대기'],['R-1026','그린스크린골프','연결 실패'],['R-1027','한빛스크린','확정'],['R-1028','하늘골프','연결 실패']]
+let activeRow=2, resolved=new Set()
+function queueView(j){
+ $('#queue').innerHTML='<div class="qhead"><b>예약번호</b><b>매장</b><b>처리 상태</b></div>'
+ issueRows.forEach(([no,storeName,status],i)=>{
+  const can=status==='연결 실패',selected=i===activeRow,done=resolved.has(i)
+  const row=document.createElement(can?'button':'div')
+  row.className='qrow'+(can?' issue':'')+(selected?' chosen':'')
+  let text=done?'연결 복구':selected?['연결 실패','원인 확인','확인 요청','직접 전화','결과 입력','공동 검증','연결 복구'][j]:status
+  row.innerHTML='<span>'+no+'</span><b>'+storeName+'</b><span class="'+(done||text==='확정'?'good':can?'fail':'')+'">'+text+'</span>'
+  if(can){
+   row.setAttribute('aria-pressed',selected)
+   row.onclick=()=>{if(!selected){activeRow=i;reset()}}
+  }
+  $('#queue').append(row)
+ })
+}
+
 const tracks=[
 [['smartphone','앱 예약'],['clock-3','매장 수락 대기'],['messages-square','슬랙 목록 확인'],['user-round','담당자 전화'],['user-round','담당자 확정'],['bell','고객 앱 확인']],
 [['smartphone','앱 예약'],['clock-3','매장 수락 대기'],['list-checks','미수락 확인'],['phone-incoming','IVR 자동 발신'],['shield-check','수락 재확인'],['bell','고객 앱 확인']],
@@ -79,7 +130,7 @@ function time(minute){$('#attempt').textContent=tries+'차 발신 · 18:'+minute
 function screen(s,t,actions=[],hint=''){
  clearInterval(clockJob);state=s;phone.dataset.state=s;$('#say').textContent=t;phrase=t;$('#tip').textContent=hint;keys.replaceChildren()
  actions.forEach(([title,f,cls])=>{let b=document.createElement('button');b.innerHTML=title;b.className=cls||'ghost';b.onclick=()=>{stop();f()};keys.append(b)})
- narrate()
+ syncCustomer();narrate()
 }
 function complete(){if(m===1){variant.add(improved);if(variant.size===2)visited.add(m)}else visited.add(m);drawCases()}
 function finish(result,t,hint=''){
@@ -116,7 +167,7 @@ function press(k){
    narrate();return
  }
  if(k==='2'){
- if(check){log('수락 철회 · 미확정');pad(false);$('#tip').textContent='확정이 전달되지 않았습니다. 체험에서는 첫 선택으로 돌아갑니다.';if(m===1)complete();return}
+ if(check){log('수락 철회 · 미확정');pad(false);$('#customer').textContent='수락 철회 · 입력 대기';$('#tip').textContent='확정이 전달되지 않았습니다. 체험에서는 첫 선택으로 돌아갑니다.';if(m===1)complete();return}
  return finish('예약 거절','예약을 거절했습니다.','거절 사유나 대체 시간은 묻지 않습니다.')}
  if(k!=='1'){phrase=$('#say').textContent=check?'최종 확정은 1번, 수락 철회는 2번입니다.':'수락은 1번, 거절은 2번, 다시 듣기는 0번입니다.';narrate();return}
  if(m===1&&!improved)return finish('예약 확정','잘못 누른 수락이 그대로 확정됐습니다.','개선 후 체험에서 수락을 철회해 보세요.')
@@ -124,11 +175,13 @@ function press(k){
  log('수락 입력 · 재확인 대기');pad(true)
 }
 const outage=[
- ['연결 장애 발견','매장에는 전화가 오지 않아 장애를 알기 어렵습니다. 운영팀이 발신 기록에서 일부 매장에 연결되지 않은 예약을 확인합니다.'],
- ['솔루션사에 확인 요청','운영팀이 내부 시스템 로그와 통신·단말 환경을 살핀 뒤, 외부 솔루션사에 연결 실패 원인과 복구 일정을 확인합니다.'],
- ['운영팀이 직접 전화','바로 복구하기 어려우면 운영팀이 기존 예약 담당자처럼 매장에 직접 전화합니다. 예약 날짜와 시간, 인원, 홀 수를 전달하고 수락 여부를 묻습니다.'],
- ['예약 결과 입력','운영팀이 매장 답변을 시스템에 입력합니다. 수락한 예약은 고객이 평소처럼 앱에서 확정을 확인합니다.'],
- ['연결 복구 확인','외부 솔루션사와 처리 과정의 문제를 수정하고 운영팀이 정상 연결을 확인합니다.']
+ ['미응답과 연결 실패 구분','연결에 실패한 매장을 선택하세요. 매장에는 전화가 도착하지 않아 사장님이 장애를 알아차리기 어렵습니다.','예약 상세 확인'],
+ ['발신 기록과 예약 확인','9월 20일 오후 7시, 세 명, 18홀 예약입니다. 내부 로그와 통신 환경을 확인하고 솔루션사에 연결 실패 사례를 전달합니다.','솔루션사에 확인 요청'],
+ ['복구 지연 · 직접 대응 필요','원인을 조사하는 동안에도 예약 시각은 다가옵니다. 운영팀이 기존 담당자처럼 매장에 직접 연락합니다.','운영팀이 가상 전화 걸기'],
+ ['매장과 통화 연결','“9월 20일 오후 7시, 세 분 18홀 예약 가능하실까요?” 매장이 수락했습니다. 아직 시스템에는 반영되지 않았습니다.','예약 결과 입력'],
+ ['고객 앱에 예약 확정 반영','이번 예약은 처리됐지만 연결 장애는 남았습니다. 다른 예약에서도 같은 일이 반복되지 않도록 현장에서 문제를 재현합니다.','현장 검증 과정 확인'],
+ ['매장 방문과 공동 테스트','몇 주에 걸쳐 내부 시스템, 통신사, 매장 조건과 단말기를 점검했습니다. 실제 매장과 솔루션사가 함께 통화 테스트를 진행해 솔루션의 문제를 확인했습니다.','수정 후 연결 확인'],
+ ['정상 연결 확인','솔루션사가 문제를 수정했습니다. 이제 이 매장이 다시 IVR로 응답할 수 있습니다.','다시 체험']
 ]
 const maintenance=[
  ['업데이트 일정 확인','솔루션 업데이트로 자동 발신이 중단되는 시간을 확인합니다.'],
@@ -139,7 +192,7 @@ let caseNext
 function reset(){
  clearTimeout(closeJob);clearInterval(clockJob);silence();stop();tries=1;drawCases()
  $('#push').replaceChildren();$('#log').replaceChildren()
- const ops=m>=4
+ const ops=m>=4;$('#queue').hidden=m!==4;$('#fieldLink').hidden=m!==4;$('#customerPanel').hidden=ops
  $('#sim').classList.toggle('internal',ops)
  $('#ops').hidden=!ops;$('#dock').hidden=ops;$('#voiceNote').hidden=ops
  $('#resultLabel').textContent=ops?'대응 상태':'고객 앱'
@@ -151,17 +204,25 @@ function reset(){
  let j=0
  caseNext=()=>{
   const [title,description]=steps[j++],last=j===steps.length
+  if(m===4){
+    if(j===1)resolved.delete(activeRow)
+    if(last)resolved.add(activeRow)
+    queueView(j-1)
+    $('#policy').textContent=issueRows[activeRow][0]+' · '+issueRows[activeRow][1]+'\n연결 실패 항목을 눌러 매장을 바꿀 수 있습니다.'
+    if(j===1)log(issueRows[activeRow][0]+' · 연결 실패')
+    $('#resultLabel').textContent='고객 앱 · 가상 예약'
+  }
   log(title)
   $('#opsTitle').textContent=title;$('#opsText').textContent=description
-  $('#customer').textContent=last?'대응 완료':j+' / '+steps.length+' 단계'
+  $('#customer').textContent=m===4?(j>=5?'예약 확정':'예약 확인 중'):(last?'대응 완료':j+' / '+steps.length+' 단계')
   $('#tip').textContent='운영팀 내부 대응을 재구성한 예시입니다. 매장에 장애 메시지가 표시되지는 않습니다.'
-  $('#opsNext').textContent=last?'다시 보기':'다음 단계'
+  $('#opsNext').textContent=m===4?steps[j-1][2]:(last?'다시 보기':'다음 단계')
   $('#opsNext').onclick=()=>{stop();if(last)reset();else caseNext()}
   if(last){stop();complete()}
  }
  caseNext()
 }
-function pick(i,after=false){m=i;improved=after;reset();if(!modal.open)$('#sim').scrollIntoView({block:'start'})}
+function pick(i,after=false){if(i===4){activeRow=2;resolved.clear()}m=i;improved=after;reset();if(!modal.open)$('#sim').scrollIntoView({block:'start'})}
 function scenario(i){pick([0,3,1,1,4,5][i],i===3)}
 function quick(missed){m=missed?2:0;$('#portal').append(phone);modal.showModal();reset();if(missed)miss();else answer()}
 modal.onclose=()=>{silence();$('#dock').append(phone);sound=false;soundUI();m=0;reset()}
@@ -177,7 +238,7 @@ function schedule(){
 }
 $('#reset').onclick=reset;$('#auto').onclick=()=>{if(auto)return stop();reset();auto=true;$('#auto').textContent='시연 중지';schedule()};reset()
 const stage=$('#stage');stage.oninput=()=>{$('#blocks').innerHTML=Array.from({length:100},(_,i)=>'<b class="'+(i<stage.value*20?'active':'')+'"></b>').join('');$('#scope').textContent=stage.value==0?'파일럿 · 매장 인터뷰와 음성 안내 테스트':stage.value==5?'100% · 전면 전환 후 품질 모니터링':stage.value*20+'% · 예약 성공률과 운영 이슈 점검'};stage.oninput()
-const slides=$('#slides'),cards=[['매장이 놓친 예약','매장이 정한 시간 안에 수락하지 않으면 슬랙에 목록이 올라왔습니다. 외부 담당자가 매장에 전화해 예약을 확정했습니다.'],['전체 결제액의 약 1%','이 경로의 연간 인력 운영비는 약 2억 원이었습니다. 담당자가 없는 시간대에는 일평균 약 200건 중 절반이 실패했습니다.'],['전화는 유지하고 확인은 자동화','매장이 전화를 받으면 날짜·시간·인원·홀 수를 안내하고, 1번은 수락, 2번은 거절, 0번은 다시 듣기입니다.'],['잘못 누른 수락을 막는 한 단계','수락할 때만 한 번 더 확인했습니다. 미응답이면 5분 간격으로 최대 3회, 예약 10분 전에는 한 번만 발신했습니다.'],['2025. 8. 20 – 9. 22','매장 인터뷰와 파일럿을 거쳐 매주 약 20%씩 적용 범위를 넓혔습니다. 장애 복구가 늦어지면 운영팀이 직접 매장에 전화했습니다.'],['연간 환산 1억 7,600만 원 절감','연간 인력 운영비 약 2억 원이 통화료 약 2,400만 원으로 바뀌었습니다. 담당자 미운영 시간대의 예약 성공률은 50%에서 70%로 높아졌습니다.']]
+const slides=$('#slides'),cards=[['매장이 놓친 예약','매장이 정한 시간 안에 수락하지 않으면 슬랙에 목록이 올라왔습니다. 외부 담당자가 매장에 전화해 예약을 확정했습니다.'],['전체 결제액의 약 1%','이 경로의 연간 인력 운영비는 약 2억 원이었습니다. 담당자가 없는 시간대에는 일평균 약 200건 중 절반이 실패했습니다.'],['전화는 유지하고 확인은 자동화','매장이 전화를 받으면 날짜·시간·인원·홀 수를 안내하고, 1번은 수락, 2번은 거절, 0번은 다시 듣기입니다.'],['잘못 누른 수락을 막는 한 단계','수락할 때만 한 번 더 확인했습니다. 미응답이면 5분 간격으로 최대 3회, 예약 10분 전에는 한 번만 발신했습니다.'],['몇 주간 추적한 연결 장애','직접 매장에 찾아가 문제를 재현했습니다. 운영팀이 예약을 직접 처리하는 동안, 매장과 솔루션사가 함께 테스트해 솔루션의 문제를 확인하고 해결했습니다.'],['2025. 8. 20 – 9. 22','매장 인터뷰와 파일럿을 거쳐 매주 약 20%씩 적용 범위를 넓혔습니다.'],['연간 환산 1억 7,600만 원 절감','연간 인력 운영비 약 2억 원이 통화료 약 2,400만 원으로 바뀌었습니다. 담당자 미운영 시간대의 예약 성공률은 50%에서 70%로 높아졌습니다.']]
 const amounts=all('#calc input[type=number]')
 const ranges=amounts.map((el,i)=>{
  const r=document.createElement('input');r.type='range';r.min=el.min=i?0:1;r.max=i?20000:50000;r.step=1;r.setAttribute('aria-label',el.parentElement.textContent+' 조절');el.step=1;el.parentElement.after(r);let group=document.createElement('div');r.after(group);group.append(el.parentElement,r);r.oninput=()=>{el.value=r.value;calculate()};el.oninput=calculate;return r
@@ -193,15 +254,15 @@ const slideData=[
  [['1%','결제액 비중'],['약 2억 원','연간 인력 운영비'],['약 200건','미운영 시간대 일평균 요청']],
  [['phone-incoming','IVR 발신'],['audio-lines','예약 안내'],['store','매장 선택'],['bell','결과 전달']],
  [['1번','수락 입력'],['재확인','1번 확정 · 2번 철회'],['확정 후','고객 알림']],
- [],[]]
+ [['store','현장 재현'],['phone-incoming','직접 대응'],['audio-lines','공동 테스트'],['circle-check','수정 확인']],[],[]]
 function paint(){
- $('#counter').textContent='하윤택   /   '+(pos+1)+'  ·  6';$('#headline').textContent=cards[pos][0];$('#story').textContent=cards[pos][1];$('#prev').disabled=!pos;$('#next').textContent=pos===5?'완료':'다음';$('#timer').textContent=tick?'일시정지':'자동 재생'
- $('#chart').innerHTML=pos===5?$('#results .cols').outerHTML:pos===4?'<div class="stairs">'+[20,40,60,80,100].map(x=>'<b style="height:'+x+'%">'+x+'%</b>').join('')+'</div><small>주 단위 적용 범위 예시</small>':'<div class="diagram">'+slideData[pos].map(([k,t])=>'<div>'+(pos%2?'<b>'+k+'</b>':icon(k))+t+'</div>').join('')+'</div>'
+ $('#counter').textContent='하윤택   /   '+(pos+1)+'  ·  7';$('#headline').textContent=cards[pos][0];$('#story').textContent=cards[pos][1];$('#prev').disabled=!pos;$('#next').textContent=pos===6?'완료':'다음';$('#timer').textContent=tick?'일시정지':'자동 재생'
+ $('#chart').innerHTML=pos===6?$('#results .cols').outerHTML:pos===5?'<div class="stairs">'+[20,40,60,80,100].map(x=>'<b style="height:'+x+'%">'+x+'%</b>').join('')+'</div><small>주 단위 적용 범위 예시</small>':'<div class="diagram">'+slideData[pos].map(([k,t])=>'<div>'+(pos%2?'<b>'+k+'</b>':icon(k))+t+'</div>').join('')+'</div>'
 }
-function advance(){if(pos===5)return slides.close();pos++;paint()}
+function advance(){if(pos===6)return slides.close();pos++;paint()}
 function pause(){clearInterval(tick);tick=null}
-function showSlides(auto){stop();silence();pos=0;pause();if(auto)tick=setInterval(advance,10000);slides.classList.toggle('present',!auto);paint();slides.showModal()}
-$('#next').onclick=advance;$('#prev').onclick=()=>{pos=Math.max(0,pos-1);paint()};$('#timer').onclick=()=>{if(tick)pause();else tick=setInterval(advance,10000);paint()};$('#closeSlides').onclick=()=>slides.close();slides.onclose=pause;slides.onkeydown=e=>{if(e.key==='ArrowRight')advance();if(e.key==='ArrowLeft')$('#prev').click()}
+function showSlides(auto){stop();silence();pos=0;pause();if(auto)tick=setInterval(advance,60000/cards.length);slides.classList.toggle('present',!auto);paint();slides.showModal()}
+$('#next').onclick=advance;$('#prev').onclick=()=>{pos=Math.max(0,pos-1);paint()};$('#timer').onclick=()=>{if(tick)pause();else tick=setInterval(advance,60000/cards.length);paint()};$('#closeSlides').onclick=()=>slides.close();slides.onclose=pause;slides.onkeydown=e=>{if(e.key==='ArrowRight')advance();if(e.key==='ArrowLeft')$('#prev').click()}
 const links=all('nav a')
 function track(){
  $('#progress').style.width=100*window.scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)+'%'

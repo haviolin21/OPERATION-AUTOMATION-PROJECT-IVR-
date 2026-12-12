@@ -30,3 +30,78 @@ header{background:white}
 #dock[hidden],#ops[hidden]{display:none}
 .device[data-state=input] #say,.device[data-state=check] #say{font-size:15px;min-height:94px}
 @media(max-width:780px){.meta span{display:block;margin:2px 0;border:0}.meta b{margin-right:3px}#ops{padding:22px}.sim.internal #ops{width:100%}}
+
+/* Decision, simulation and field notes */
+[hidden]{display:none!important}
+.decision{margin:52px 0 64px}
+.options{margin-top:14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.options>div{padding:22px;background:#f3f6fb;border-radius:16px;color:#475972}
+.options b{display:block;color:#102344;font-size:19px;margin-bottom:14px}
+.options span{display:block}
+.options span+span{border-top:1px solid #dae3f1;margin-top:16px;padding-top:14px}
+.options>div:last-child{background:#eaf1ff;box-shadow:inset 0 0 0 1.5px #316aff}
+.options>div:last-child b{color:#214fde}
+.options i{background:#285ff8;border-radius:20px;font-size:13px;color:white;padding:4px 10px;margin-left:6px}
+#why{padding-bottom:42px}
+.manualWrap{background:#f4f7fc;padding:72px 0}
+.workbench{display:grid;grid-template-columns:32% 1fr;border:1px solid #dce5f0;border-radius:22px;overflow:hidden;margin:26px 0 12px;background:white;box-shadow:0 8px 24px #182d4e08}
+.tasklist{padding:28px;background:#eaf0fa}
+.tasklist ol{padding:0;list-style:none}
+.tasklist li{display:flex;gap:12px;align-items:center;color:#576985;margin:12px 0}
+.tasklist em,.tasklist svg{width:22px;height:22px;text-align:center;font-weight:600;color:inherit}
+.tasklist em{font-size:14px;line-height:22px;border-radius:50%;background:#fff}
+.tasklist .current{font-weight:750;color:#235ceb}
+.tasklist .done{color:#037664}
+#restartManual{padding:7px 15px;font-size:14px}
+.desk{display:flex;flex-direction:column;padding:32px 42px}
+#deskHead,#customerPanel>b{display:flex;align-items:center;gap:10px}
+#deskHead{color:#225cdb;font-weight:700;padding-bottom:16px;border-bottom:1px solid #dee8f5}
+#deskHead small{margin-left:auto}
+#deskBody{margin:auto 0;padding:15px 0}
+#deskBody h3{font-size:clamp(21px,2vw,28px);line-height:1.4}
+#deskBody p{margin:10px 0}
+#deskButtons{display:flex;gap:10px}
+#customerPanel>b{font-size:21px}
+.ticket{background:#fff;border-radius:19px;color:#142747;padding:20px;margin:18px 0 26px}
+.ticket>*{display:block}
+.ticket strong{font-size:20px}
+#demo .ticket small{color:#536782}
+#appStatus{background:#ebf2ff;color:#204fc6;font-weight:700;padding:8px 13px;border-radius:9px;margin:16px 0 8px}
+#appStatus.accepted{background:#d5f8eb;color:#007457}
+#appStatus.closed{background:#fff1e9;color:#a43c12}
+#policy{white-space:pre-line}
+#demo .sim.internal{grid-template-columns:1fr 2.3fr 1.1fr;gap:3%}
+#ops{min-width:0;background:#14294d}
+#queue{margin:16px 0 24px;background:#091b3a;border-radius:12px;overflow:hidden}
+.qrow,.qhead{display:grid;grid-template-columns:23% 42% 35%;align-items:center;gap:0;padding:10px 12px;color:#d5e2fa;width:100%;font-size:14px;text-align:left;border-radius:0;background:none;line-height:1.4;border:1px solid transparent;border-top-color:#ffffff12}
+.qrow b{font-weight:550}
+.qrow span:last-child,.qhead b:last-child{justify-self:end}
+.qhead{background:#ffffff0b;color:#adc1e3}
+.qrow .good{color:#72eec4}
+.qrow .fail{color:#ffb489}
+.qrow.chosen,.qrow.issue:hover{background:#254883;border-color:#6796ff;border-radius:8px}
+#fieldLink{display:block;text-decoration:underline;text-underline-offset:4px;margin-top:18px;color:#c8dfff}
+#opsNext{padding:12px 18px}
+#field{background:#fff}
+.fieldGrid{display:grid;grid-template-columns:1.12fr 1fr;gap:7%;align-items:center;margin:32px 0}
+#field .lead{font-size:20px;max-width:880px}
+.evidence{padding:28px 34px;background:#eff5ff;border-radius:22px}
+.evidence>b{font-size:21px}
+.evidence ol{padding:0;margin:20px 0 0;list-style:none}
+.evidence li{position:relative;padding:0 0 18px 24px;color:#495e7b}
+.evidence li b{display:block;color:#162541;font-size:17px}
+.evidence li:before{content:"";position:absolute;background:#2862f8;border-radius:50%;width:10px;height:10px;left:0;top:9px;box-shadow:0 0 0 4px #dee9ff}
+.evidence li:not(:last-child):after{content:"";position:absolute;top:23px;bottom:-4px;left:4px;width:2px;background:#bed3fa}
+.evidence li:last-child{padding-bottom:0}
+.evidence li:last-child:before{background:#079c7a;box-shadow:0 0 0 4px #c0efdf}
+#field aside{margin-bottom:20px}
+#roll{background:#f6f9fe}
+#results{background:white}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:24px 0}
+.checks dt{color:#1b54d7}
+#role{background:#f2f6fc}
+@media(max-width:1000px){.options{grid-template-columns:1fr 1fr}nav{gap:14px}.desk{padding:26px}.tasklist{padding:20px}.sim.internal{display:flex;flex-direction:column;align-items:stretch}#ops{width:100%}.fieldGrid{gap:3%}}
+@media(max-width:820px){nav{display:none}.workbench,.fieldGrid,.checks{display:block}.tasklist ol{margin:6px 0}.tasklist li:not(.current){display:none}.tasklist li.done:last-child{display:flex}.tasklist{position:relative;padding:18px}.tasklist li{margin:0}#restartManual{position:absolute;right:10px;top:10px}.desk{padding:18px}#deskButtons button{padding:12px}.sim{display:flex;flex-direction:column;align-items:stretch}.sim #dock{width:100%}.manualWrap{padding:46px 0}#ops{padding:16px}.qrow,.qhead{font-size:13px;padding:10px 6px}.checks dd{margin-bottom:20px}.evidence{padding:20px}.ticket{margin:8px 0 14px;padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:0 8px;align-items:center}.ticket strong{font-size:16px}.ticket span{font-size:14px}#appStatus{grid-column:2;grid-row:1/4;margin:0;padding:6px;font-size:14px}#appLine{grid-column:1/-1}#customerPanel{order:2;position:static;bottom:0;background:#112649;padding:8px;border-radius:15px;z-index:2}#customerPanel>b{display:none}.ticket{margin:0}.ticket>small:first-child,.ticket>span{display:none}#appStatus{grid-row:1}#customerPanel strong:before{content:'고객 앱 · '}.sim:not(.internal) .side:last-child{order:3}.sim:not(.internal) #dock{order:1}.sim:not(.internal) .side:first-child{display:block}.sim:not(.internal) #customerPanel{position:static;padding:0;margin-bottom:12px}.sim:not(.internal) .side:last-child{margin:0}.sim:not(.internal) .side:first-child #caseName{display:inline}.sim:not(.internal) .side:first-child #policy{font-size:15px}}
+@media(max-width:560px){.options{grid-template-columns:1fr;gap:8px}.options>div{padding:15px 18px}.options b{margin:0 0 4px;font-size:17px}.options span+span{margin:0;padding:0;border:0}.options span{font-size:15px}.options span:last-child{color:#526683}#opsNext{width:100%}}
+
+#demo .sim .side:first-child #caseName{display:inline}#demo .sim .side:first-child #policy{display:block}
