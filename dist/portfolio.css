@@ -201,3 +201,16 @@
  [data-case=cafe] .comparison{padding:15px}
 }
 .contribution #details{border-left:0;padding-left:0}
+
+.case-cover .work{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:14px;row-gap:3px}
+.case-cover .work .role-link{font-weight:690;white-space:nowrap;text-underline-offset:4px}
+.case-cover .work span{color:#46566b}
+@media(max-width:760px){
+ .case-cover .work{flex-direction:column;row-gap:1px}
+ .case-cover .work .role-link{font-size:14px;padding-block:5px}
+}
+
+.case-cover .work a:hover{text-decoration-thickness:2px}
+#contribution:focus-visible{outline:0}
+#contribution:focus-visible>div:first-child{border-color:var(--accent)}
+html.opening-anchor{scroll-behavior:auto;overflow-anchor:none}

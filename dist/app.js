@@ -475,7 +475,7 @@ function formatMoney(n){
 }
 const slides=$('#slides')
 const chapters={
- impact:['전화 예약 자동화로 연 환산 약 1.76억 원 절감','김캐디 운영팀 리드 하윤택입니다. 매장에 익숙한 전화 방식을 유지했습니다. 기존 인력 운영비와 IVR 통화료를 연 단위로 비교한 금액입니다.',[['88%','전화 예약 운영비 절감'],['24시간','예약 확인 가능'],['+20%p','담당자 부재 시간대 성공률']]],
+ impact:['전화 예약 자동화로 연 환산 약 1.76억 원 절감','김캐디 운영팀 리드 하윤택입니다. 매장에 익숙한 전화 방식을 유지했습니다. 기존 인력 운영비와 IVR 통화료를 연 단위로 비교했고 개발비 등은 제외했습니다.',[['88%','전화 예약 운영비 절감'],['약 6천 개','단계적 전환 대상 매장'],['+20%p','담당자 부재 시간대 성공률']]],
  cost:['결제액 비중 1%인 업무에 연간 2억 원','전화로 확인한 예약은 결제액에서 차지하는 비중이 작았지만 인력 운영비가 컸습니다. 담당자가 없는 시간대에는 요청의 절반가량이 실패했습니다.',[['약 1%','전화 예약 결제액 비중'],['약 2억 원','연간 인력 운영비'],['약 200건','담당자 부재 시간대 일평균 요청']]],
  owner:['운영팀을 이끌며 IVR을 제안했습니다','3명으로 구성된 운영팀의 업무를 나누고 외부 예약 담당자 10여 명의 실적을 관리했습니다. 매장이 익숙한 전화로 예약을 받을 수 있도록 IVR을 제안했습니다.',[['chart-no-axes-combined','비용·실패 분석'],['store','매장 인터뷰'],['list-checks','운영 정책 설계'],['circle-check','도입·검증']]],
  team:['한 사람이 자리를 비워도 대응할 수 있도록','혼자만 처리하는 업무를 정리했습니다. 정산과 프로젝트 관리는 제가 맡고 CS 전화는 돌아가며 받았습니다. 서로 익숙하지 않은 업무는 Notion에 처리 방법을 남겼습니다.',[['list-checks','개인별 업무 정리'],['phone-incoming','CS 전화 교대'],['user-round','담당자 부재 시 대응']]],
@@ -486,7 +486,7 @@ const chapters={
  field:['몇 주가 걸린 장애 원인 추적','일부 매장의 문제를 직접 재현했습니다. 내부 시스템, 통신사, 매장 조건과 전화기를 확인한 뒤 매장과 솔루션사를 연결해 공동 테스트로 오류를 찾고 해결했습니다.',[['unplug','연결 장애 확인'],['phone-incoming','운영팀 직접 대응'],['store','매장 방문'],['circle-check','공동 검증·수정']]],
  quality:['오입력과 연결 장애에 대응한 방법','잘못 누른 수락은 재확인 단계에서 철회할 수 있게 했습니다. 일부 매장에서 발생한 장애는 직접 방문하고 솔루션사와 함께 재현해 해결했습니다.',[['shield-check','수락 재확인'],['phone-incoming','예약 직접 처리'],['store','현장 재현'],['circle-check','솔루션 수정']]],
  roll:['2025년 8월 20일부터 9월 22일까지','약 6천 개 입점 매장을 대상으로 매주 예약 성공률과 이슈를 확인하며 적용 범위를 넓혔습니다. 전면 전환 이후에도 SQL과 Superset으로 응답률과 결제액을 점검했습니다.','ramp'],
- results:['운영비 88% 절감과 예약 공백 개선','연간 인력 운영비와 IVR 통화료의 차액은 약 1.76억 원입니다. 개발비 등은 제외했습니다. 성공률이 20%p 오른 범위는 기존 담당자가 근무하지 않던 시간대입니다.','bars'],
+ results:['운영비 88% 절감과 예약 공백 개선','전환 후 전체 예약 성공률과 IVR 응답률, 결제액을 추적한 기간에 주요 지표의 악화는 관찰되지 않았습니다. 예약 성공률 20%p 상승은 기존 담당자 부재 시간대의 결과입니다.','bars'],
  reflection:['미응답과 연결 장애는 대응이 다릅니다','매장이 받지 않으면 다시 걸 수 있지만, 전화가 도착하지 않으면 운영팀이 개입해야 합니다. 자동화한 업무가 현장에서 끝나는지 확인하고 누가 이어받을지 정하는 일까지 제 역할이었습니다.',[['timer-reset','미응답은 재발신'],['user-round','장애는 직접 대응'],['audio-lines','복구 확인']]],
  closing:['질문을 받겠습니다','운영팀 리드로 자동화를 제안하고 매장 인터뷰, 정책 설계, 현장 검증과 전면 전환을 주도했습니다.','closing']
 }
@@ -496,7 +496,7 @@ const durations=[8,10,10,10,12,10]
 let deck=brief,pos=0,running=false,frame,elapsed=0,started=0,ownFull=false
 const duration=()=>durations[pos]*1000
 function drawChart(data){
- if(data==='closing')return '<div class="closing">'+drawChart([['약 1.76억 원','연간 환산 비용 절감'],['88%','전화 예약 운영비 절감률'],['50% → 70%','담당자 미운영 시간대 예약 성공률']])+'<div class="closingSign">하윤택 <span>Operations Team Lead</span></div></div>'
+ if(data==='closing')return '<div class="closing">'+drawChart([['약 1.76억 원','연간 환산 비용 절감'],['약 6천 개','단계적 전환 대상 매장'],['50% → 70%','담당자 미운영 시간대 예약 성공률']])+'<div class="closingSign">하윤택 <span>Operations Team Lead</span></div></div>'
  if(data==='bars')return $('#results .cols').outerHTML
  if(data==='ramp')return '<div class="stairs">'+[20,40,60,80,100].map(x=>'<b style="height:'+x+'%">'+x+'%</b>').join('')+'</div><small>전화 확인 대상 업무의 적용 범위 예시</small>'
  if(data==='flow')return '<div class="miniFlow"><div><b>기존</b>슬랙 확인 → 담당자 전화 → 결과 입력</div><div><b>도입 후</b>자동 발신 → 매장 응답 → 결과 자동 반영</div></div>'
@@ -650,7 +650,6 @@ function track(){
 }
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);document.addEventListener('toggle',track,true);track()
 if(!reduce)all('section h2').forEach(el=>observe(el,()=>el.animate([{transform:'translateY(10px)',opacity:.55},{transform:'none',opacity:1}],{duration:350})))
-if(location.hash)window.addEventListener('load',()=>{const anchor=document.getElementById(location.hash.slice(1));if(anchor)anchor.scrollIntoView({behavior:'instant'})},{once:true})
 document.addEventListener('click',e=>{if(!e.target.closest('#projects summary'))document.getElementById('projects').open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('projects').open){document.getElementById('projects').open=false;document.getElementById('projects').querySelector('summary').focus()}})
 
@@ -668,4 +667,37 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
       control.textContent='목차'
     }
   })
+})()
+
+// Align the initial deep link after the fonts and the IVR demo have loaded.
+;(() => {
+  const hash = location.hash
+  if (!hash) return
+  const target = document.getElementById(hash.slice(1))
+  if (!target || performance.getEntriesByType('navigation')[0]?.type === 'back_forward') return
+  const pending = new AbortController()
+  const root = document.documentElement
+  root.classList.add('opening-anchor')
+  const align = () => {
+    if (pending.signal.aborted || hash !== location.hash) return
+    const offset = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0
+    const margin = parseFloat(getComputedStyle(target).scrollMarginTop) || 0
+    const delta = target.getBoundingClientRect().top - offset - margin
+    if (Math.abs(delta)>1) window.scrollBy({top:delta,behavior:'instant'})
+  }
+  const layout = new ResizeObserver(align)
+  const stopTracking = () => {
+    pending.abort()
+    layout.disconnect()
+    root.classList.remove('opening-anchor')
+  }
+  for (const event of ['pointerdown','wheel','keydown','touchstart','hashchange']) {
+    window.addEventListener(event,stopTracking,{once:true,passive:true,signal:pending.signal})
+  }
+  layout.observe(document.body)
+  window.addEventListener('load',async () => {
+    await document.fonts.ready
+    requestAnimationFrame(align)
+    setTimeout(stopTracking,1800)
+  },{once:true,signal:pending.signal})
 })()
