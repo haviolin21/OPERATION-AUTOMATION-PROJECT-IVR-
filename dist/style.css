@@ -596,3 +596,14 @@ details{border-top:1px solid #dbe5f3;padding:15px 0}
  #slideDemos button{flex-grow:1}
  #stageNote{min-height:200px}
 }
+
+#projects{position:relative;font-size:14px;letter-spacing:-.03em}
+#projects summary{cursor:pointer;list-style:none;background:white;border:1px solid #d9e2f0;border-radius:9px;padding:8px 12px;font-weight:650}
+#projects summary::-webkit-details-marker{display:none}
+#projects summary:after{content:'';display:inline-block;width:6px;height:6px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);margin:0 2px 4px 9px}
+#projects div{position:absolute;right:0;top:120%;border:1px solid #d9e2f0;background:white;box-shadow:0 10px 40px #142e3720;border-radius:14px;padding:8px;width:240px}
+#projects a{display:block;padding:10px;font-size:16px}
+#projects a:hover,#projects a[aria-current]{background:#eef3ff;color:#245af3;border-radius:8px}
+@media(min-width:931px) and (max-width:1170px){.nav.wrap{width:96%}.nav nav{gap:11px;font-size:14px}.nav .tools{gap:6px}.nav button{padding:8px}}
+@media(max-width:650px){#projects div{right:-95px}.nav.wrap{width:94%}#projects summary{padding:8px}.nav .tools{gap:5px}.nav button{padding:8px}.nav .brand{font-size:17px;gap:5px}.nav .tools .light svg{display:none}}
+@media(max-width:390px){.nav .wave{display:none}#projects summary:after{display:none}.nav button,#projects summary{padding:8px 6px;font-size:13px}}

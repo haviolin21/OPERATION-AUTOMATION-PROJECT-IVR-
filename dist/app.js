@@ -651,3 +651,5 @@ function track(){
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);document.addEventListener('toggle',track,true);track()
 if(!reduce)all('section h2').forEach(el=>observe(el,()=>el.animate([{transform:'translateY(10px)',opacity:.55},{transform:'none',opacity:1}],{duration:350})))
 if(location.hash)window.addEventListener('load',()=>{const anchor=document.getElementById(location.hash.slice(1));if(anchor)anchor.scrollIntoView({behavior:'instant'})},{once:true})
+document.addEventListener('click',e=>{if(!e.target.closest('#projects summary'))document.getElementById('projects').open=false})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('projects').open){document.getElementById('projects').open=false;document.getElementById('projects').querySelector('summary').focus()}})
