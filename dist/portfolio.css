@@ -214,3 +214,13 @@
 #contribution:focus-visible{outline:0}
 #contribution:focus-visible>div:first-child{border-color:var(--accent)}
 html.opening-anchor{scroll-behavior:auto;overflow-anchor:none}
+
+
+/* The badge policy is a separate example from the operations team. */
+#team{row-gap:24px}
+#badge-policy{grid-column:1/-1;display:grid;grid-template-columns:32% minmax(0,1fr);column-gap:4%;border-top:1px solid #c9e6e0;padding-top:24px;scroll-margin-top:22px}
+@media(max-width:830px){
+ #badge-policy{grid-template-columns:1fr;gap:14px;padding-top:20px}
+
+ #team{row-gap:14px}
+}
