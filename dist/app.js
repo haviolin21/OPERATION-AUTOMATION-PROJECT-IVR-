@@ -1,5 +1,4 @@
 const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
-$('.wave').innerHTML=[8,15,23,14,8].map(h=>'<i style="height:'+h+'px"></i>').join('')
 $('.voice').innerHTML=Array.from({length:29},(_,i)=>'<i style="height:'+(6+Math.sin(i/29*Math.PI)**2*(16+48*Math.cos(2*i)**2))+'px;animation-delay:-'+i*.32+'s"></i>').join('')
 const icon=name=>'<svg aria-hidden="true"><use href="#ic-'+name+'"/></svg>',reduce=matchMedia('(prefers-reduced-motion: reduce)').matches
 const manualTasks=['슬랙 미수락 목록 확인','예약 정보 확인','매장에 전화','예약 내용 전달','어드민에서 수락 반영','고객 앱에서 확정 확인']
@@ -476,7 +475,7 @@ function formatMoney(n){
 }
 const slides=$('#slides')
 const chapters={
- impact:['전화 예약 자동화로 연간 1.76억 원 절감','김캐디 운영팀 리드 하윤택입니다. 매장이 전화를 받는 방식은 유지하면서 반복되는 예약 확인 업무를 자동화했습니다.',[['88%','전화 예약 운영비 절감'],['24시간','예약 확인 가능'],['+20%p','담당자 부재 시간대 성공률']]],
+ impact:['전화 예약 자동화로 연 환산 약 1.76억 원 절감','김캐디 운영팀 리드 하윤택입니다. 매장에 익숙한 전화 방식을 유지했습니다. 기존 인력 운영비와 IVR 통화료를 연 단위로 비교한 금액입니다.',[['88%','전화 예약 운영비 절감'],['24시간','예약 확인 가능'],['+20%p','담당자 부재 시간대 성공률']]],
  cost:['결제액 비중 1%인 업무에 연간 2억 원','전화로 확인한 예약은 결제액에서 차지하는 비중이 작았지만 인력 운영비가 컸습니다. 담당자가 없는 시간대에는 요청의 절반가량이 실패했습니다.',[['약 1%','전화 예약 결제액 비중'],['약 2억 원','연간 인력 운영비'],['약 200건','담당자 부재 시간대 일평균 요청']]],
  owner:['제가 맡은 일과 IVR을 택한 이유','3명으로 구성된 운영팀을 이끌며 외부 담당자 10여 명을 관리했고, 자동화를 제안했습니다. 새 프로그램을 쓰지 않는 매장도 익숙하게 응답할 수 있도록 전화를 선택했습니다.',[['chart-no-axes-combined','비용·실패 분석'],['store','매장 인터뷰'],['list-checks','운영 정책 설계'],['circle-check','도입·검증']]],
  decision:['매장이 쓰던 전화는 유지했습니다','인력을 늘리면 근무 공백은 줄어도 비용이 커집니다. 사장님 프로그램이나 즉시확정 도입을 유도하면서도 전화가 필요한 매장의 예약을 처리할 방법이 필요했습니다.',[['user-round','인력 유지·확대'],['store','매장 직접 관리'],['phone-incoming','IVR 선택']]],
@@ -653,3 +652,19 @@ if(!reduce)all('section h2').forEach(el=>observe(el,()=>el.animate([{transform:'
 if(location.hash)window.addEventListener('load',()=>{const anchor=document.getElementById(location.hash.slice(1));if(anchor)anchor.scrollIntoView({behavior:'instant'})},{once:true})
 document.addEventListener('click',e=>{if(!e.target.closest('#projects summary'))document.getElementById('projects').open=false})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('projects').open){document.getElementById('projects').open=false;document.getElementById('projects').querySelector('summary').focus()}})
+
+;(() => {
+  const chapters = document.getElementById('chapters')
+  const control = document.getElementById('menu')
+  control.addEventListener('click',()=>{
+    if(chapters.classList.contains('open')) chapters.querySelector('a').focus({preventScroll:true})
+  })
+  document.addEventListener('focusin',e=>{
+    if(!e.target.closest('#projects')) document.getElementById('projects').open=false
+    if(e.target!==control && !chapters.contains(e.target) && chapters.classList.contains('open')){
+      chapters.classList.remove('open')
+      control.setAttribute('aria-expanded','false')
+      control.textContent='목차'
+    }
+  })
+})()
