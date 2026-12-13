@@ -171,7 +171,18 @@
 .contribution dt{font-weight:735;font-size:1.25rem;letter-spacing:-.04em;line-height:1.4}
 .contribution dt span{display:block;font-weight:670;color:var(--accent);font-size:.895rem;margin-bottom:6px;letter-spacing:-.02em}
 .contribution dd{font-size:1.025rem;letter-spacing:-.022em;line-height:1.68;margin:8px 0 0;color:#44566a}
-.case-stack{font-size:.915rem;font-weight:620;color:var(--accent);margin:20px 0 35px}
+#team{display:grid;grid-template-columns:32% 1fr;gap:4%;align-items:start;margin:38px 0;padding:30px 32px;border-radius:18px;background:#f0faf8;scroll-margin-top:26px}
+#team .team-lead span{color:var(--accent);font-size:.91rem;font-weight:710}
+#team h3{margin:8px 0 0;letter-spacing:-.045em;font-size:clamp(1.22rem,2.05vw,1.62rem)}
+#why #team p,.impactGrid .measure{font-size:1.025rem;line-height:1.7;color:#43566a;margin:0}
+#why #team p+p{margin-top:10px}
+#team strong{font-weight:705;color:var(--deep)}
+.impactGrid .measure{font-size:1rem;margin:0 0 12px}
+@media(max-width:830px){
+ #team{grid-template-columns:1fr;padding:21px;gap:14px;margin:28px 0}
+ #why #team p{font-size:1rem}
+ #team h3{margin-top:5px}
+}
 [data-case=cafe] .comparison{margin:23px 0 24px;padding:18px 20px;background:#ffffffc9;border:1px solid #e7dfd6;border-radius:16px}
 [data-case=cafe] .comparison h3{margin:0 0 6px}
 [data-case=cafe] .comparison>div{flex-wrap:wrap;gap:10px 14px}

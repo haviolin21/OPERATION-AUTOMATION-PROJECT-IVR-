@@ -477,7 +477,8 @@ const slides=$('#slides')
 const chapters={
  impact:['전화 예약 자동화로 연 환산 약 1.76억 원 절감','김캐디 운영팀 리드 하윤택입니다. 매장에 익숙한 전화 방식을 유지했습니다. 기존 인력 운영비와 IVR 통화료를 연 단위로 비교한 금액입니다.',[['88%','전화 예약 운영비 절감'],['24시간','예약 확인 가능'],['+20%p','담당자 부재 시간대 성공률']]],
  cost:['결제액 비중 1%인 업무에 연간 2억 원','전화로 확인한 예약은 결제액에서 차지하는 비중이 작았지만 인력 운영비가 컸습니다. 담당자가 없는 시간대에는 요청의 절반가량이 실패했습니다.',[['약 1%','전화 예약 결제액 비중'],['약 2억 원','연간 인력 운영비'],['약 200건','담당자 부재 시간대 일평균 요청']]],
- owner:['제가 맡은 일과 IVR을 택한 이유','3명으로 구성된 운영팀을 이끌며 외부 담당자 10여 명을 관리했고, 자동화를 제안했습니다. 새 프로그램을 쓰지 않는 매장도 익숙하게 응답할 수 있도록 전화를 선택했습니다.',[['chart-no-axes-combined','비용·실패 분석'],['store','매장 인터뷰'],['list-checks','운영 정책 설계'],['circle-check','도입·검증']]],
+ owner:['운영팀을 이끌며 IVR을 제안했습니다','3명으로 구성된 운영팀의 업무를 나누고 외부 예약 담당자 10여 명의 실적을 관리했습니다. 매장이 익숙한 전화로 예약을 받을 수 있도록 IVR을 제안했습니다.',[['chart-no-axes-combined','비용·실패 분석'],['store','매장 인터뷰'],['list-checks','운영 정책 설계'],['circle-check','도입·검증']]],
+ team:['한 사람이 자리를 비워도 대응할 수 있도록','혼자만 처리하는 업무를 정리했습니다. 정산과 프로젝트 관리는 제가 맡고 CS 전화는 돌아가며 받았습니다. 서로 익숙하지 않은 업무는 Notion에 처리 방법을 남겼습니다.',[['list-checks','개인별 업무 정리'],['phone-incoming','CS 전화 교대'],['user-round','담당자 부재 시 대응']]],
  decision:['매장이 쓰던 전화는 유지했습니다','인력을 늘리면 근무 공백은 줄어도 비용이 커집니다. 사장님 프로그램이나 즉시확정 도입을 유도하면서도 전화가 필요한 매장의 예약을 처리할 방법이 필요했습니다.',[['user-round','인력 유지·확대'],['store','매장 직접 관리'],['phone-incoming','IVR 선택']]],
  flow:['같은 예약, 달라진 처리 과정','매장의 수락 대기 시간이 지난 예약만 전화로 확인했습니다. 매장이 번호를 누르면 결과가 반영되고 고객은 이전처럼 앱에서 확인합니다.','flow'],
  safeguards:['한 번의 실수가 고객의 헛걸음이 되지 않도록','파일럿에서 잘못 누른 1번이 즉시 예약 확정으로 이어졌습니다. 수락에만 재확인을 넣었습니다. 거절은 한 번으로 끝내고 0번으로 내용을 다시 들을 수 있게 했습니다.',[['1번','수락 입력'],['1번','재확인 후 확정'],['2번','재확인 중 철회']]],
@@ -490,7 +491,7 @@ const chapters={
  closing:['질문을 받겠습니다','운영팀 리드로 자동화를 제안하고 매장 인터뷰, 정책 설계, 현장 검증과 전면 전환을 주도했습니다.','closing']
 }
 const brief=['impact','cost','owner','flow','quality','results']
-const longForm=['cost','owner','decision','flow','safeguards','retries','field','roll','results','reflection','closing']
+const longForm=['cost','owner','team','decision','flow','safeguards','retries','field','roll','results','reflection','closing']
 const durations=[8,10,10,10,12,10]
 let deck=brief,pos=0,running=false,frame,elapsed=0,started=0,ownFull=false
 const duration=()=>durations[pos]*1000

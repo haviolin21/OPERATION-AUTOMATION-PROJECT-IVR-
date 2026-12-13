@@ -24,7 +24,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="icon.svg?v=portfolio1" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
-<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=portfolio1"><link rel="stylesheet" href="portfolio.css?v=2">
+<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=portfolio1"><link rel="stylesheet" href="portfolio.css?v=3">
 </head><body data-case="ivr">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="call" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2H3C1 2 1 4 1.5 6.5c2 8.1 8 14.1 16 16C20 23 22 23 22 21v-4c0-1-1-1.4-2-1.6l-3.6-.9c-1-.2-1.4.1-2 .8l-1.4 1.6c-2.8-1.4-5.1-3.8-6.4-6.4l1.8-1.7c.6-.5.8-1 .5-2L7.7 3.2Q7.3 2 6 2"/></symbol>
@@ -166,7 +166,7 @@
 <h1>전화 예약 자동화로<br><em>연 환산 약 1.76억 원 절감</em></h1>
 <p>전화로 확인한 예약은 전체 결제액의 약 1%였지만, 인력 운영비는 연간 약 2억 원이었습니다. 매장 인터뷰를 바탕으로 전화 자동응답(IVR)을 제안하고 매장 전화기로 연결 장애를 재현하며 전면 도입까지 이끌었습니다.</p>
 <div class="actions"><a class="btn" href="#demo" onclick="pick(0,false,false)"><svg><use href="#call"/></svg>IVR 체험</a><button class="light" onclick="showSlides(true)"><svg><use href="#play"/></svg>60초 요약</button><a class="text-link" href="#results">성과 보기</a></div>
-<div class="byline"><b>하윤택</b> &nbsp;·&nbsp; 운영팀 리드 &nbsp;·&nbsp; 2025.07 – 2025.09</div><div class="work">자동화 제안 · 정책 설계 · <a href="#field">현장 검증</a> · 전면 도입 주도</div></div>
+<div class="byline"><b>하윤택</b> &nbsp;·&nbsp; 운영팀 리드 &nbsp;·&nbsp; 2025.07 – 2025.09</div><div class="work"><a href="#team">팀 운영</a> · 자동화 제안 · <a href="#field">현장 검증</a> · 전면 도입 주도</div></div>
 <div class="visual"><div class="orbit"></div>
 <div class="mock"><div class="status">9:41 <i></i> ▴ ▰</div><small>수신 전화</small><strong>김캐디</strong><small>예약 확인 요청</small><div class="voice"></div><div class="calls"><button aria-label="미응답 체험" onclick="quick(true)"><svg><use href="#call"/></svg></button><button aria-label="바로 전화 받기" onclick="quick(false)"><svg><use href="#call"/></svg></button></div></div><div class="float f1"><b class="calendar">20</b><div>예약 요청<small>오후 7시 · 3명 · 18홀</small></div></div>
 <button class="float f2" onclick="quick(false)"><b><svg><use href="#ic-phone-incoming"/></svg></b><span>전화 받기<small>눌러서 바로 체험</small></span></button>
@@ -180,12 +180,18 @@
 <div class="label">01 &nbsp; / &nbsp; OPERATIONS</div>
 <h2>전화가 필요했던 매장부터 살폈습니다</h2>
 <dl class="contribution" id="contribution" aria-label="담당 업무와 성과 범위">
-<div><dt><span>발견한 문제</span>예약 확인의 공백</dt><dd>매장이 제때 수락하지 않은 예약은 외부 담당자가 슬랙에서 확인하고 매장에 전화했습니다. 담당자 부재 시간에는 하루 약 200건 중 절반가량이 실패했습니다.</dd></div>
-<div id="details"><dt><span>내가 맡은 일</span>자동화 제안과 검증</dt><dd>3명으로 구성된 운영팀을 이끌며 외부 예약 담당자 10여 명을 관리했습니다. 매장 인터뷰를 바탕으로 IVR을 제안하고, 파일럿에서 수락 오류와 연결 장애를 직접 확인했습니다.</dd></div>
-<div><dt><span>협업과 의사결정</span>전환 일정과 예외 대응</dt><dd>개발팀, PO, 사업팀과 도입 일정을 조율하고 매주 예약 성공률과 운영 이슈를 살폈습니다. 장애는 솔루션사와 재현하고 복구 전까지 운영팀이 직접 전화했습니다.</dd></div>
+<div><dt><span>발견한 문제</span>예약 확인의 공백</dt><dd>매장이 정해진 시간 안에 수락하지 않은 예약만 Slack으로 전달됐습니다. 외부 예약 담당자가 이를 확인하고 매장에 전화했습니다. 담당자 부재 시간에는 하루 약 200건 중 절반가량이 실패했습니다.</dd></div>
+<div id="details"><dt><span>내가 맡은 일</span>팀 업무 분담과 자동화 제안</dt><dd>당시 3명으로 구성된 운영팀을 이끌며 업무를 배분하고 외부 예약 담당자 10여 명의 업무 현황과 실적을 관리했습니다. 인력 운영비와 예약 실패를 줄이기 위해 IVR을 제안했습니다.</dd></div>
+<div><dt><span>협업과 의사결정</span>매장 반응에 따른 단계적 도입</dt><dd>매장 인터뷰로 전화 응답 방식을 정하고, 시범 운영에서 수락 오류와 연결 문제를 확인했습니다. 매주 예약 성공률과 매장 의견을 검토하며 개발팀, PO, 사업팀과 다음 도입 범위를 조율했습니다.</dd></div>
 <div><dt><span>성과 집계 기준</span>비용과 예약 성공률</dt><dd>기존 인력 운영비와 IVR 통화료를 연 단위로 비교했습니다. 개발비는 제외했습니다. 성공률은 기존 담당자 부재 시간대의 예약만 따로 비교했습니다.</dd></div>
 </dl>
-<div class="case-stack">SQL &nbsp; / &nbsp; Superset &nbsp; / &nbsp; Slack &nbsp; / &nbsp; Datadog</div>
+<div id="team" aria-labelledby="team-heading" role="group">
+ <div class="team-lead"><span>운영팀 업무 분담</span><h3 id="team-heading">한 사람이 자리를 비워도<br>팀이 대응할 수 있도록</h3></div>
+ <div>
+  <p>문의가 들어왔을 때 특정 담당자를 기다리지 않으려면 서로의 업무를 알아야 했습니다. 먼저 팀원별로 혼자서만 처리하던 일을 목록으로 정리했습니다.</p>
+  <p><strong>정산과 프로젝트 관리는 제가 계속 맡았습니다.</strong> 그 외에는 팀원들이 돌아가며 맡을 일을 정했습니다. 특히 CS 전화를 번갈아 받으며 서로 어떤 문의를 처리하는지 파악하도록 했습니다. 다른 팀원에게 생소한 업무는 Notion에 처리 방법을 남겼습니다.</p>
+ </div>
+</div>
 <h3>왜 전화 방식을 유지했을까요?</h3>
 <p>장기적으로는 매장이 사장님 프로그램이나 즉시확정 기능을 쓰는 편이 효율적입니다. 다만 새 프로그램을 도입하지 않는 매장도 예약을 받을 수 있어야 했습니다. 그래서 매장이 익숙한 전화로 응답하면 결과가 자동으로 반영되는 음성 자동응답 시스템(IVR)을 택했습니다.</p>
 <div class="tableScroll" tabindex="0" role="region" aria-label="네 가지 대안 비교"><table class="matrix"><thead><tr><th>비교 기준</th><th>기존 인력 유지</th><th>인력 확대</th><th>매장 직접 관리 유도</th><th>IVR 자동화 &nbsp;✓</th></tr></thead>
@@ -223,7 +229,7 @@
 <section id="field"><div class="wrap">
 <div class="label">04 &nbsp; / &nbsp; FIELD TEST</div>
 <h2>전화를 받지 않은 걸까, 전화가 안 온 걸까?</h2>
-<p>일부 매장에서는 IVR로 예약을 확인할 수 없었습니다. 처음에는 매장에서 번호를 잘못 눌렀다고 생각했지만 제가 직접 테스트해도 같은 문제가 생겼습니다. 원인을 찾는 몇 주 동안에도 예약이 들어와, 당장 필요한 예약 처리와 장애 원인 조사를 나눠 진행했습니다.</p>
+<p>일부 매장에서 IVR로 예약을 확정하지 못했습니다. 처음엔 매장에서 번호를 잘못 눌렀다고 생각했지만 제가 직접 눌러도 같은 문제가 생겼습니다. 원인을 찾는 데 몇 주가 걸렸습니다. 그동안 운영팀은 매장에 직접 전화해 예약을 확인했습니다. 저는 매장에 찾아가 오류를 재현하고 솔루션사와 원인을 추적했습니다.</p>
 <div class="lanes">
 <article><h3><svg><use href="#ic-phone-incoming"/></svg>예약을 놓치지 않기 위한 대응</h3><ol>
 <li><b>장애 확인</b>운영팀이 발신 기록을 확인하고 매장 미응답과 연결 장애를 구분했습니다.</li>
@@ -245,7 +251,7 @@
 <h2>어떤 조건에서 전면 전환할 수 있을까?</h2>
 <div class="context"><div class="rollCopy"><b>2025.08.20 – 09.22 <span>약 6천 개 입점 매장 대상</span></b>
 <p>비용을 줄여도 예약 실패가 늘거나 매장이 불편해진다면 도입을 확대하기 어렵다고 봤습니다. 결제액 규모별로 매장을 선정해 음성 안내에 대한 의견을 듣고, 파일럿에서 실제 조작 과정을 확인했습니다.</p>
-<p>매주 예약 성공률과 현장 이슈를 검토하며 적용 범위를 약 20%씩 넓혔습니다. 전면 전환 뒤에는 IVR이 매장에 전화를 걸고 결과를 반영했습니다. 운영팀은 응답률과 성공률을 추적하며 장애 대응을 맡았습니다.</p><p>업데이트로 발신을 멈춰야 할 때는 예약이 적은 시간대로 일정을 조율했습니다. 그동안 들어오는 예약은 운영팀이 직접 전화해 확인했습니다.</p>
+<p>매주 예약 성공률과 현장 이슈를 검토하며 적용 범위를 약 20%씩 넓혔습니다. 전면 전환 뒤에는 IVR이 매장에 전화를 걸고 결과를 반영했습니다. 운영팀은 응답률과 성공률을 추적하며 장애 대응을 맡았습니다.</p><p>발신을 멈춰야 하는 업데이트는 예약이 적은 시간대로 잡았습니다. 점검 중에도 예약은 들어오므로, 그 시간에는 운영팀이 직접 전화해 확인하도록 했습니다.</p>
 <button class="light" onclick="pick(5)">점검 대응 체험 →</button></div>
 <div class="ramp">
 <div class="rampTop"><span>단계별 운영 판단 · 예시</span><b id="scope"></b></div>
@@ -268,7 +274,7 @@
 <tr><th>담당자 부재 시간대 성공률</th><td>50%</td><td>70% (+20%p)</td></tr>
 <tr><th>인력 관리</th><td>외부 담당자 직접 관리</td><td>상시 관리 부담 해소</td></tr></tbody></table>
 </div>
-<div><h3>도입 후 추적한 지표 <small>SQL · Superset</small></h3>
+<div><h3>도입 후 추적한 지표</h3><p class="measure">SQL로 시간대별 예약 결과를 집계했습니다. Superset 대시보드에서는 전체 예약과 기존 담당자가 없던 시간대의 성공률을 나눠 확인했습니다.</p>
 <dl class="checks">
 <dt>전체 예약 성공률</dt><dd>전환 후에도 기존 예약 품질이 유지되는가?</dd>
 <dt>IVR 응답률</dt><dd>특정 매장이나 환경에서 연결 문제가 발생하는가?</dd>
@@ -303,4 +309,4 @@
 <div id="slideList" hidden></div>
 <div id="slideBody" aria-live="polite"><h2 id="headline"></h2><div id="chart"></div><p id="story"></p><div id="slideDemos" hidden></div></div>
 <div class="slideFooter"><button class="light" id="prev">이전</button><button class="light" id="timer">멈춤</button><button id="next">다음</button></div>
-</dialog><script src="app.js?v=portfolio2"></script></body></html>
+</dialog><script src="app.js?v=career1"></script></body></html>
