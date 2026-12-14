@@ -478,7 +478,6 @@ const chapters={
  impact:['담당자가 없는 시간대의 예약 성공률은 50%였습니다','시간대별 예약 결과를 살펴봤습니다. 24시간 예약을 확인하려면 인력을 더 늘려야 할까요?',[['약 200건','해당 시간대 일평균 요청'],['50%','해당 시간대 예약 성공률'],['24시간','예약 확인 목표']]],
  cost:['인력을 늘리기 전에 살펴본 것','예약이 드문 시간대에는 인건비 대비 처리 건수가 적었습니다. 인력 관리 부담과 응대 품질의 편차, 일부 매장의 불편도 살폈습니다.',[['10여 명','외부 예약 담당자'],['약 1%','전화로 확인한 예약의 결제액 비중'],['약 2억 원','연간 인력 운영비']]],
  owner:['IVR 도입부터 안정화까지 제가 맡았습니다','매장 전화로 예약을 확인하는 자동응답(IVR)을 제안했습니다. 결제액이 낮은 매장부터 시작해 매주 예약 성공률과 매장 반응을 보고 약 20%씩 확대했습니다.',[['chart-no-axes-combined','예약·비용 분석'],['store','매장 인터뷰'],['list-checks','시범 운영'],['circle-check','전환·안정화']]],
- team:['한 사람이 자리를 비워도 대응할 수 있도록','오류의 영향이 큰 정산과 진행 상황을 계속 파악해야 하는 프로젝트는 제가 맡았습니다. 고객 전화는 돌아가며 받고, 서로 익숙하지 않은 업무의 처리 방법은 Notion에 남겼습니다.',[['list-checks','개인별 업무 정리'],['phone-incoming','CS 전화 교대'],['user-round','담당자 부재 시 대응']]],
  decision:['전화로 예약을 받던 매장이 떠난다면?','함께 일한 예약 담당자들의 업무가 사라지는 부담이 컸습니다. 매장이 이탈하면 고객의 선택지도 줄어듭니다. 매장 인터뷰를 거쳐 기존 전화로 응답할 수 있는 방식을 택했습니다.',[['user-round','인력 유지·확대'],['store','매장 직접 관리'],['phone-incoming','IVR 자동화']]],
  flow:['같은 예약, 달라진 처리 과정','매장의 수락 대기 시간이 지난 예약만 전화로 확인했습니다. 매장이 번호를 누르면 결과가 반영되고 고객은 이전처럼 앱에서 확인합니다.','flow'],
  safeguards:['한 번의 실수가 고객의 헛걸음이 되지 않도록','파일럿에서 잘못 누른 1번이 즉시 예약 확정으로 이어졌습니다. 수락에만 재확인을 넣었습니다. 거절은 한 번으로 끝내고 0번으로 내용을 다시 들을 수 있게 했습니다.',[['1번','수락 입력'],['1번','재확인 후 확정'],['2번','재확인 중 철회']]],
@@ -491,7 +490,7 @@ const chapters={
  closing:['질문을 받겠습니다','예약 데이터를 바탕으로 자동화를 제안하고, 매장 인터뷰부터 단계적 전환과 현장 안정화까지 책임졌습니다.','closing']
 }
 const brief=['impact','cost','owner','flow','quality','results']
-const longForm=['impact','cost','decision','owner','team','flow','safeguards','retries','field','roll','results','reflection','closing']
+const longForm=['impact','cost','decision','owner','flow','safeguards','retries','field','roll','results','reflection','closing']
 const durations=[9,11,12,7,10,11]
 let deck=brief,pos=0,running=false,frame,elapsed=0,started=0,ownFull=false
 const duration=()=>durations[pos]*1000
@@ -646,7 +645,7 @@ function track(){
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)current=links.at(-1)
  links.forEach(a=>{if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
  const r=$('#demo').getBoundingClientRect()
- $('.mobileCTA').classList.toggle('visible',scrollY>550&&r.top>innerHeight&& !$('#old').open)
+ $('.mobileCTA').classList.toggle('visible',scrollY>550&&r.top>innerHeight&& !$('#old').open && !$('#why details[open]'))
 }
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);document.addEventListener('toggle',track,true);track()
 if(!reduce)all('section h2').forEach(el=>observe(el,()=>el.animate([{transform:'translateY(10px)',opacity:.55},{transform:'none',opacity:1}],{duration:350})))
@@ -669,6 +668,26 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElement
   })
 })()
 
+
+// Shared links may point to a closed section, a nested control or a heading.
+;(() => {
+  function reveal(hash) {
+    if (!hash || hash === '#') return
+    let node
+    try { node = document.getElementById(decodeURIComponent(hash.slice(1))) } catch { return }
+    if (!node?.closest('main')) return
+    for (let parent = node; parent; parent = parent.parentElement) {
+      if (parent.matches('details')) parent.open = true
+    }
+  }
+  document.addEventListener('click', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.shiftKey || event.metaKey || event.altKey) return
+    const link = event.target.closest('a[href^="#"]')
+    if (link) reveal(link.hash)
+  })
+  window.addEventListener('hashchange', () => reveal(location.hash))
+  reveal(location.hash)
+})()
 // Align the initial deep link after the fonts and the IVR demo have loaded.
 ;(() => {
   const hash = location.hash
