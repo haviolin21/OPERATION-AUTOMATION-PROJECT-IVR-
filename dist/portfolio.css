@@ -201,8 +201,7 @@
 }
 
 .case-cover .work a:hover{text-decoration-thickness:2px}
-#contribution:focus-visible{outline:0}
-#contribution:focus-visible>div:first-child{border-color:var(--accent)}
+#contribution:focus-visible{outline:2px solid var(--accent);outline-offset:6px;border-radius:3px}
 html.opening-anchor{scroll-behavior:auto;overflow-anchor:none}
 
 
@@ -245,15 +244,31 @@ main details.reading-fold[open]>summary::after{background-size:100% 2px,0 0}
 main details.reading-fold>summary:is(:hover,:focus-visible),main details.reading-fold[open]>summary{color:var(--accent,#3647ac)}
 main details.reading-fold[open]{padding-bottom:21px}
 main details.reading-fold>p{max-width:49em;line-height:1.7;margin:6px 0 12px;text-wrap:pretty}
-main .reading-fold>.contribution{margin-top:10px}
 @media(max-width:660px){main details.reading-fold>summary{min-height:52px;padding:13px 2px}}
 @media print{main details.reading-fold::details-content{content-visibility:visible;display:block}main details.reading-fold>summary::after{display:none}}
 
-.other-work.wrap{max-width:890px;padding-block:clamp(32px,4vw,56px)}
-.other-work h2{font-size:clamp(1.22rem,2.1vw,1.55rem);letter-spacing:-.045em;margin:0}
-.other-work .reading-fold>p{font-size:1rem}
 #why .reading-fold>.tableScroll{margin-top:15px}
 #why .reading-fold>small{display:block;margin-bottom:16px}
 #field .reading-fold :is(.quality,.lanes),#roll .reading-fold .context,#results .reading-fold .impactGrid{margin-top:8px}
 :is(#roll,#field,#results) .wrap>p{max-width:49em;text-wrap:pretty}
-#contribution #details{margin-top:0;border-left:none;padding-left:0}
+
+/* Case introduction. Keep all four responsibilities and measurement notes visible. */
+.case-background{display:grid;grid-template-columns:minmax(0, .93fr) minmax(0,1.07fr);align-items:center;gap:clamp(30px,4vw,60px)}
+.case-background h2{font-size:clamp(1.7rem,2.85vw,2.4rem);line-height:1.32;letter-spacing:-.052em;margin:10px 0 0;word-break:keep-all;text-wrap:balance}
+.case-background>p,#why .case-background>p{margin:0;line-height:1.75;font-size:clamp(1rem,1.33vw,1.125rem);letter-spacing:-.022em;text-wrap:pretty;color:#43566a}
+.case-background strong{color:var(--ink)}
+dl.contribution{margin:clamp(26px,3vw,38px) 0 0;gap:26px clamp(26px,4vw,50px)}
+dl.contribution>div{min-width:0}
+dl.contribution dt{word-break:keep-all;text-wrap:pretty}
+dl.contribution dd{text-wrap:pretty}
+dl.contribution dd strong{color:var(--ink);font-weight:680}
+#contribution+#analysis{margin-top:28px}
+@media(max-width:760px){
+ .case-background{display:block}
+ .case-background h2{font-size:clamp(1.45rem,6.35vw,1.85rem)}
+ .case-background>p,#why .case-background>p{margin-top:15px;line-height:1.66}
+ dl.contribution>div{margin-top:21px;padding-top:14px}
+ dl.contribution dt{font-size:1.14rem}
+ dl.contribution dt span{margin-bottom:4px}
+ dl.contribution dd{line-height:1.6}
+}
