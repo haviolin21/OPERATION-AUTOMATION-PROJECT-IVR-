@@ -224,3 +224,10 @@ html.opening-anchor{scroll-behavior:auto;overflow-anchor:none}
 
  #team{row-gap:14px}
 }
+/* A relevant personal project after the real-world decision. */
+a.lab-bridge{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;align-items:center;margin-top:22px;padding:17px 19px;border-radius:13px;background:#f0eefe;color:#48399e;text-decoration:none;line-height:1.5;text-align:left}
+a.lab-bridge span{font-size:14px;font-weight:630;color:inherit}
+a.lab-bridge b{font-size:16px;font-weight:710;grid-column:1;color:inherit}
+a.lab-bridge b{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:5px}
+a.lab-bridge:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:500px){a.lab-bridge{gap:4px 9px;padding:14px 15px}}

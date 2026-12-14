@@ -24,7 +24,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="icon.svg?v=portfolio1" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
-<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=portfolio1"><link rel="stylesheet" href="portfolio.css?v=team5">
+<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=portfolio1"><link rel="stylesheet" href="portfolio.css?v=lab1">
 </head><body data-case="ivr">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="call" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2H3C1 2 1 4 1.5 6.5c2 8.1 8 14.1 16 16C20 23 22 23 22 21v-4c0-1-1-1.4-2-1.6l-3.6-.9c-1-.2-1.4.1-2 .8l-1.4 1.6c-2.8-1.4-5.1-3.8-6.4-6.4l1.8-1.7c.6-.5.8-1 .5-2L7.7 3.2Q7.3 2 6 2"/></symbol>
@@ -189,13 +189,15 @@
  <div class="team-lead"><span>운영팀 업무 분담</span><h3 id="team-heading">한 사람이 자리를 비워도<br>팀이 대응할 수 있도록</h3></div>
  <div>
   <p>문의가 들어왔을 때 특정 담당자를 기다리지 않으려면 서로의 업무를 알아야 했습니다. 먼저 팀원별로 혼자서만 처리하던 일을 목록으로 정리했습니다.</p>
-  <p><strong>정산과 프로젝트 관리는 제가 계속 맡았습니다.</strong> 그 외에는 팀원들이 돌아가며 맡을 일을 정했습니다. 특히 CS 전화를 번갈아 받으며 서로 어떤 문의를 처리하는지 파악하도록 했습니다. 다른 팀원에게 생소한 업무는 Notion에 처리 방법을 남겼습니다.</p>
+  <p><strong>정산과 프로젝트 관리는 제가 계속 맡았습니다.</strong> 정산은 실수했을 때 영향이 크고, 프로젝트는 한 사람이 진행 상황을 계속 파악해야 했기 때문입니다.</p>
+  <p>다른 업무는 팀원들과 돌아가며 맡을 수 있는지 살폈습니다. 특히 고객 전화를 번갈아 받으며 서로 어떤 문의를 처리하는지 파악했고, 익숙하지 않은 업무는 다음 사람이 참고할 수 있도록 Notion에 처리 방법을 남겼습니다.</p>
  </div>
  <article id="badge-policy" aria-labelledby="badge-title">
   <div class="team-lead"><span>IVR 외 협업 사례 &nbsp; / &nbsp; 무인 매장 안내</span><h3 id="badge-title">무인 운영 배지는 언제<br>보여야 할까요?</h3></div>
   <div>
    <p>직원이 상주하는 시간에도 무인 운영 배지가 표시돼 고객 문의가 잇따랐습니다. 배지 노출 시간을 두고 운영팀과 무인화팀의 의견이 달랐습니다.</p>
    <p>저는 팀원들과 함께 무인화팀에 고객 문의 사례를 공유했고, 영업 담당자는 매장을 방문해 사장님 의견을 전달했습니다. 두 팀은 <strong>직원이 없는 무인 운영 시간에만 배지를 표시하도록 기준을 바꿨습니다.</strong></p>
+<a class="lab-bridge" href="https://project-yt.yuntaek-ha.workers.dev/cs-lab/#story"><span>개인 프로젝트 · CS Lab</span><b>고객 문의를 팀의 개선 과제로 연결하는 연습</b></a>
   </div>
  </article>
 </div>
@@ -255,10 +257,10 @@
 <div class="actions"><button class="light" onclick="scenario(2)">개선 전 체험</button><button onclick="scenario(3)">개선 후 체험</button></div></div></div></section>
 <section id="roll"><div class="wrap">
 <div class="label">05 &nbsp; / &nbsp; ROLLOUT</div>
-<h2>어떤 조건에서 전면 전환할 수 있을까?</h2>
+<h2>왜 결제액이 낮은 매장부터 시작했을까요?</h2>
 <div class="context"><div class="rollCopy"><b>2025.08.20 – 09.22 <span>약 6천 개 입점 매장 대상</span></b>
-<p>비용을 줄여도 예약 실패가 늘거나 매장이 불편해진다면 도입을 확대하기 어렵다고 봤습니다. 결제액 규모별로 매장을 선정해 음성 안내에 대한 의견을 듣고, 파일럿에서 실제 조작 과정을 확인했습니다.</p>
-<p>시범 운영에서 잘못 누른 번호로 예약이 확정되는 사례를 확인해 수락 단계에 재확인을 넣었습니다. 이후 매주 예약 성공률과 매장 의견을 개발팀·PO·사업팀과 검토하며 적용 범위를 약 20%씩 넓혔습니다.</p><p>발신을 멈춰야 하는 업데이트는 예약이 적은 시간대로 잡았습니다. 점검 중에도 예약은 들어오므로, 그 시간에는 운영팀이 직접 전화해 확인하도록 했습니다.</p>
+<p>비용을 줄이더라도 예약 실패가 늘거나 매장이 불편해진다면 전면 전환하기 어렵다고 봤습니다. 결제액 규모가 다른 매장에서 음성 안내에 대한 의견을 들었습니다. 시범 운영 중에는 번호를 잘못 눌러 예약이 확정되는 사례를 보고 수락 단계에 재확인을 넣었습니다.</p>
+<p><strong>매장과 예약 담당자에게 전환 계획을 미리 알리고, 문제가 생겨도 영향이 작도록 결제액이 낮은 매장부터 적용했습니다.</strong> 매주 개발팀·PO·사업팀과 예약 성공률과 매장 의견을 검토한 뒤 적용 범위를 약 20%씩 넓혔습니다.</p><p>발신을 멈춰야 하는 업데이트는 예약이 적은 시간대로 잡았습니다. 점검 중에도 예약은 들어오므로, 그 시간에는 운영팀이 직접 전화해 확인하도록 했습니다.</p>
 <button class="light" onclick="pick(5)">점검 대응 체험 →</button></div>
 <div class="ramp">
 <div class="rampTop"><span>단계별 운영 판단 · 예시</span><b id="scope"></b></div>
@@ -315,4 +317,4 @@
 <div id="slideList" hidden></div>
 <div id="slideBody" aria-live="polite"><h2 id="headline"></h2><div id="chart"></div><p id="story"></p><div id="slideDemos" hidden></div></div>
 <div class="slideFooter"><button class="light" id="prev">이전</button><button class="light" id="timer">멈춤</button><button id="next">다음</button></div>
-</dialog><script src="app.js?v=cases5"></script></body></html>
+</dialog><script src="app.js?v=roll6"></script></body></html>
