@@ -231,3 +231,25 @@ a.lab-bridge b{font-size:16px;font-weight:710;grid-column:1;color:inherit}
 a.lab-bridge b{text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,currentColor 45%,transparent);text-underline-offset:5px}
 a.lab-bridge:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:4px}
 @media(max-width:500px){a.lab-bridge{gap:4px 9px;padding:14px 15px}}
+
+#why .wrap>h3{margin:30px 0 10px;letter-spacing:-.035em;text-wrap:pretty}
+#why .wrap>p,#role .wrap>p{max-width:51em;text-wrap:pretty}
+#why .wrap>p strong{color:var(--ink);font-weight:710}
+#why #team{margin-bottom:0}
+@media(max-width:720px){#why .wrap>h3{margin-top:24px}}
+
+/* Keep auto-advancing slides readable on shorter phones. */
+@media(max-width:540px) and (max-height:740px){
+ #slides:not(.expanded){width:96vw;max-width:96vw;height:96dvh;max-height:96dvh;padding:12px}
+ #slides #slideBody{padding:7px 0}
+ #slides h2{font-size:22px;line-height:1.26;margin:4px 0 10px;text-wrap:balance}
+ #slides p{font-size:16px;line-height:1.5;margin:12px 0 0}
+ #slides .diagram div{min-height:78px;line-height:1.4;padding:7px}
+ #slides .diagram svg{margin-bottom:4px}
+ #slides .miniFlow div{padding:10px 13px;line-height:1.5}
+ #slides h3{font-size:16px;margin:9px 0 6px}
+ #slides .bar{margin:6px 0;line-height:1.4}
+ #slides .bar:after{margin-top:4px;height:9px}
+ #slides .rail{margin-top:9px}
+ #slides .slideFooter{padding-top:7px}
+}
