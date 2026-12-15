@@ -262,7 +262,13 @@ dl.contribution>div{min-width:0}
 dl.contribution dt{word-break:keep-all;text-wrap:pretty}
 dl.contribution dd{text-wrap:pretty}
 dl.contribution dd strong{color:var(--ink);font-weight:680}
-#contribution+#analysis{margin-top:28px}
+.inline-demo{display:none}
+#why .inline-demo+#analysis{margin-top:28px}
+@media(max-width:760px){
+ #why .inline-demo{display:inline-flex;margin-top:20px;min-height:44px;padding:10px 15px;font-size:15px}
+ #why .inline-demo svg{width:18px;height:18px}
+ #why .inline-demo+#analysis{margin-top:20px}
+}
 @media(max-width:760px){
  .case-background{display:block}
  .case-background h2{font-size:clamp(1.45rem,6.35vw,1.85rem)}
@@ -278,3 +284,31 @@ dl.contribution dd strong{color:var(--ink);font-weight:680}
 #expense .cost-basis{font-size:1.06rem;line-height:1.75;margin:6px 0 20px}
 #expense .cost-basis strong{color:var(--accent)}
 #saving{overflow-wrap:anywhere}
+
+/* Land on the ringing phone. Scenario selection stays reachable from both ends. */
+#demo{padding-top:32px}
+.demo-intro{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.demo-intro .label{margin:0}
+.demo-intro a{color:#bdfbee;text-decoration:underline;text-underline-offset:4px;font-size:.92rem;font-weight:650;display:inline-flex;align-items:center;min-height:42px;white-space:nowrap}
+#demo .wrap>h2{margin:5px 0 8px;text-wrap:balance}
+#demo .wrap>p{margin:0;line-height:1.5}
+#scenarios{margin-top:26px;padding-top:22px;border-top:1px solid #ffffff38}
+#scenarios h3{margin:0 0 14px;font-size:1.18rem}
+#simHome .device[data-state=ring] h3{margin:25px 0 8px}
+#simHome .device[data-state=ring] #meter{height:60px}
+#simHome .device[data-state=ring] #say{min-height:52px}
+@media(max-width:780px){
+ #demo{padding-top:14px}
+ #demo .wrap>h2{font-size:clamp(1.36rem,6.1vw,1.7rem)}
+ #demo .wrap>p{font-size:.94rem}
+ #simHome .sim{margin-top:14px}
+ #simHome .side:first-child #policy{margin:3px 0 8px;line-height:1.45}
+ #simHome .side:first-child .light{min-height:42px}
+ #simHome .device[data-state=ring]{min-height:444px}
+ #simHome .device[data-state=ring] h3{margin:14px 0 4px}
+ #simHome .device[data-state=ring] #meter{height:52px}
+ #simHome .device[data-state=ring] #say{min-height:42px}
+}
+@media(max-width:780px) and (max-height:760px){
+ #simHome .sim:not(.internal) #dock{order:-1}
+}

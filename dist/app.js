@@ -157,6 +157,7 @@ function drawCases(){
    })
  }
  buttons($('#choices'),core);buttons($('#extraChoices'),extras)
+ $('#demo-title').textContent=m===0?'매장에 예약 전화가 왔습니다':cases[m][1]
  $('#caseName').textContent=cases[m][1];$('#ab').hidden=m!==1
  all('#ab button').forEach((b,i)=>b.setAttribute('aria-pressed',!!i===improved))
  $('#policy').textContent=m===1&&improved?'1번을 누른 뒤 2번으로 철회해 보세요. 고객에게 확정이 전달되지 않습니다.':cases[m][3]
@@ -642,8 +643,6 @@ function track(){
  let current=links.filter(a=>$(a.hash).getBoundingClientRect().top<140).at(-1)
  if(innerHeight+scrollY>=document.documentElement.scrollHeight-3)current=links.at(-1)
  links.forEach(a=>{if(a===current)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')})
- const r=$('#demo').getBoundingClientRect()
- $('.mobileCTA').classList.toggle('visible',scrollY>550&&r.top>innerHeight&& !$('#old').open && !$('#why details[open]'))
 }
 addEventListener('scroll',track,{passive:true});addEventListener('resize',track);document.addEventListener('toggle',track,true);track()
 if(!reduce)all('section h2').forEach(el=>observe(el,()=>el.animate([{transform:'translateY(10px)',opacity:.55},{transform:'none',opacity:1}],{duration:350})))
