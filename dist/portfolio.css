@@ -272,3 +272,9 @@ dl.contribution dd strong{color:var(--ink);font-weight:680}
  dl.contribution dt span{margin-bottom:4px}
  dl.contribution dd{line-height:1.6}
 }
+
+.ramp #blocks{grid-template-columns:repeat(4,1fr);gap:6px;margin:15px 0 2px}
+.ramp #blocks b{height:5px}
+#expense .cost-basis{font-size:1.06rem;line-height:1.75;margin:6px 0 20px}
+#expense .cost-basis strong{color:var(--accent)}
+#saving{overflow-wrap:anywhere}

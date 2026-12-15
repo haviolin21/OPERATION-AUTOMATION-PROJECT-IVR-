@@ -24,7 +24,7 @@
 <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="icon.svg?v=portfolio1" type="image/svg+xml" sizes="any">
 <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180">
-<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=portfolio1"><link rel="stylesheet" href="portfolio.css?v=role8">
+<link rel="preload" href="pretendard.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="style.css?v=portfolio1"><link rel="stylesheet" href="portfolio.css?v=review10">
 </head><body data-case="ivr">
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <symbol id="call" viewBox="0 0 24 24"><path fill="currentColor" d="M6 2H3C1 2 1 4 1.5 6.5c2 8.1 8 14.1 16 16C20 23 22 23 22 21v-4c0-1-1-1.4-2-1.6l-3.6-.9c-1-.2-1.4.1-2 .8l-1.4 1.6c-2.8-1.4-5.1-3.8-6.4-6.4l1.8-1.7c.6-.5.8-1 .5-2L7.7 3.2Q7.3 2 6 2"/></symbol>
@@ -258,16 +258,17 @@
 <p>전화 예약을 받던 매장이 이탈하면 고객이 예약할 수 있는 곳도 줄어듭니다. 매장과 예약 담당자에게 미리 알리고, 문제가 생겨도 영향이 작은 매장부터 시작했습니다. <strong>매주 예약 성공률과 매장 반응을 확인해 약 20%씩 확대했습니다.</strong></p>
 <details class="reading-fold" id="rollout"><summary>단계별 전환 과정과 점검 중 예약 대응</summary>
 <div class="context"><div class="rollCopy"><b>2025.08.20 – 09.22 <span>약 6천 개 입점 매장 대상</span></b>
-<p>개선이 필요하다는 데는 모두 공감했습니다. 다만 약 6천 개 매장이 대상이었고, 함께 일해 온 예약 담당자들의 업무가 사라지는 부담도 컸습니다. 전화로 예약을 받던 매장이 이탈하면 고객이 예약할 수 있는 곳도 줄어들 수 있었습니다.</p>
-<p>전환 전에 결제액 규모가 다른 매장 사장님들께 음성 안내에 대한 의견을 물었습니다. 매주 개발팀·PO·사업팀과 다음 적용 범위를 정했습니다.</p><p>발신을 멈춰야 하는 업데이트는 예약이 적은 시간대로 잡았습니다. 점검 중에도 예약은 들어오므로, 그 시간에는 운영팀이 직접 전화해 확인하도록 했습니다.</p>
+<p>전환 전에 결제액 규모가 다른 매장 사장님들께 음성 안내에 대한 의견을 물었습니다.</p>
+<p>매주 개발팀·PO·사업팀과 함께 예약 성공률과 매장 반응을 검토해 다음 적용 범위를 정했습니다.</p>
+<p>발신을 멈춰야 하는 점검은 예약이 적은 시간대로 잡았습니다. 그사이 들어온 예약은 운영팀이 직접 매장에 전화해 확인했습니다.</p>
 <button class="light" onclick="pick(5)">점검 대응 체험 →</button></div>
 <div class="ramp">
-<div class="rampTop"><span>단계별 운영 판단 · 예시</span><b id="scope"></b></div>
+<div class="rampTop"><span>전환 과정</span><b id="scope"></b></div>
 <div id="blocks" aria-hidden="true"></div>
-<input type="range" aria-label="적용 범위와 단계별 판단 예시" id="stage" min="0" max="6" value="0" step="1">
+<input type="range" aria-label="전환 과정 살펴보기" id="stage" min="0" max="3" value="0" step="1">
 <div id="stageNav"><button id="stagePrev" aria-label="이전 단계">←</button><span id="stageTitle"></span><button id="stageNext" aria-label="다음 단계">→</button></div>
 <div id="stageNote" aria-live="polite"><h3 id="stageQuestion"></h3><p id="stageAnswer"></p></div>
-<small>단계별 비율과 점검 시점은 이해를 돕기 위해 재구성했습니다. 100%는 전화 확인이 필요했던 업무의 전환 범위입니다.</small>
+<small>전면 전환의 대상은 매장에 전화로 확인해야 했던 예약입니다.</small>
 </div></div>
 </details>
 </div></section>
@@ -294,7 +295,7 @@
 </div></div>
 </details>
 <details class="reading-fold" id="charts"><summary>비용과 예약 성공률을 그래프로 비교하기</summary><div class="cols"><div><h3>연간 환산 운영 비용</h3><div class="bar" style="--n:100%">기존 인력 운영비 약 2억 원</div><div class="bar blue" style="--n:12%">IVR 통화료 약 2,400만 원</div></div><div><h3>담당자 미운영 시간대 예약 성공률</h3><div class="bar" style="--n:50%">도입 전 50%</div><div class="bar blue" style="--n:70%">도입 후 70%</div></div></div></details>
-<details class="reading-fold" id="expense"><summary>비용 절감액 직접 계산하기</summary><form id="calc"><label>연간 인력 운영비 (만 원)<input type="text" inputmode="numeric" autocomplete="off" aria-describedby="saving" value="20000"></label><label>연간 통화료 (만 원)<input type="text" inputmode="numeric" autocomplete="off" aria-describedby="saving" value="2400"></label><label>추가 비용 가정 (만 원)<input type="text" inputmode="numeric" autocomplete="off" aria-describedby="saving" value="0"></label><output id="saving"></output><button type="reset" class="light">기본값 복원</button></form><small>가상 계산입니다. 프로젝트의 환산 절감액은 기존 인력 운영비와 통화료의 차이이며 개발비 등은 포함하지 않았습니다.</small></details>
+<details class="reading-fold" id="expense"><summary>연 환산 약 1억 7,600만 원을 계산한 방법</summary><p class="cost-basis"><strong>연간 인력 운영비 약 2억 원 − 연간 IVR 통화료 약 2,400만 원</strong><br>월 통화료 약 200만 원을 12개월로 환산했습니다. 개발비 등은 제외했습니다.</p><form id="calc"><label>연간 인력 운영비 (만 원)<input type="text" inputmode="numeric" autocomplete="off" aria-describedby="saving" value="20000"></label><label>연간 통화료 (만 원)<input type="text" inputmode="numeric" autocomplete="off" aria-describedby="saving" value="2400"></label><label>추가 비용 가정 (만 원)<input type="text" inputmode="numeric" autocomplete="off" aria-describedby="saving" value="0"></label><output id="saving"></output><button type="reset" class="light">기본값 복원</button></form><small>금액을 변경하면 가정에 따른 계산 결과가 표시됩니다. 기본값을 복원하면 당시 비용 기준으로 돌아갑니다.</small></details>
 </div></section>
 <section id="role"><div class="wrap"><div class="label">07 &nbsp; / &nbsp; REFLECTION</div>
 <h2>도입을 제안한 제가<br><em>끝까지 책임진다는 것</em></h2>
@@ -323,4 +324,4 @@
 <div id="slideList" hidden></div>
 <div id="slideBody" aria-live="polite"><h2 id="headline"></h2><div id="chart"></div><p id="story"></p><div id="slideDemos" hidden></div></div>
 <div class="slideFooter"><button class="light" id="prev">이전</button><button class="light" id="timer">멈춤</button><button id="next">다음</button></div>
-</dialog><script src="app.js?v=role8"></script></body></html>
+</dialog><script src="app.js?v=review10"></script></body></html>

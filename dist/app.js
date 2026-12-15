@@ -381,20 +381,17 @@ document.addEventListener('keydown',e=>{
 })
 // Percentages illustrate review questions, not a dated rollout log.
 const rollout=[
- ['파일럿','매장이 안내를 듣고 바로 답할 수 있을까?','매장에 어떤 정보가 필요한지 묻고 실제 전화로 안내 순서와 번호 입력을 점검합니다.'],
- ['초기 적용','예약 정보를 정확히 전달했을까?','날짜, 시간, 인원, 홀 수가 또렷하게 들리는지 확인합니다. 놓친 정보는 0번으로 다시 들을 수 있습니다.'],
- ['오입력 점검','한 번 잘못 누르면 어떻게 될까?','수락 후 한 번 더 확인합니다. 재확인에서 2번을 누르면 고객에게 확정 알림이 가지 않는지 살핍니다.'],
- ['적용 확대','예약 실패가 늘고 있지 않을까?','예약 성공률과 IVR 응답률을 살피고, 실패한 건은 매장이 받지 않은 경우와 연결 자체가 실패한 경우로 나눠 확인합니다.'],
- ['예외 대응','자동 발신이 멈추면 누가 처리할까?','장애가 생기면 운영팀이 예약을 직접 처리하고 솔루션사의 복구를 확인할 수 있는지 점검합니다.'],
- ['전면 전환','기존 담당자의 업무를 모두 넘길 수 있을까?','매장 응답이 고객 앱에 반영되는 과정과 예외 대응을 확인한 뒤 전화 확인 대상 업무를 IVR로 전환합니다.'],
- ['도입 이후','자동화 후에도 예약 품질이 유지될까?','SQL과 Superset으로 전체 예약 성공률, IVR 응답률과 결제액을 추적하고 기존 담당자 부재 시간대의 성과를 따로 살핍니다.']
+ ['사전 안내','매장과 담당자에게 무엇이 달라질까?','기존 담당자의 업무가 사라지고 전화로 예약을 받던 매장이 이탈할 우려가 있었습니다. 매장과 예약 담당자에게 전환 사실을 미리 알렸습니다.'],
+ ['시범 운영','처음부터 모든 매장에 적용하면?','문제가 생겼을 때 영향을 줄이기 위해 결제액이 낮은 매장부터 시작했습니다. 번호를 잘못 눌러 예약이 확정되는 문제를 발견해 수락을 한 번 더 확인하도록 바꿨습니다.'],
+ ['매주 확대','다음 매장으로 확대해도 될까?','매주 예약 성공률과 매장 반응을 확인했습니다. 개발팀·PO·사업팀과 다음 적용 범위를 정해 약 20%씩 확대했습니다.'],
+ ['전면 전환','담당자가 없던 시간대에도 예약이 잘 잡힐까?','전체 예약 성공률과 IVR 응답률, 결제액을 추적했습니다. 기존 담당자가 없던 시간대의 예약 성공률은 따로 비교해 50%에서 70%로 높아진 것을 확인했습니다.']
 ]
 const stage=$('#stage')
 function renderStage(){
- const n=Number(stage.value),[label,question,answer]=rollout[n],pct=Math.min(100,n*20)
- $('#blocks').innerHTML=Array.from({length:100},(_,i)=>'<b class="'+(i<pct?'active':'')+'"></b>').join('')
- $('#stageTitle').textContent=(n+1)+' / '+rollout.length+'　'+label
- $('#scope').textContent=n===0?'전환 전':n===6?'전환 후':'적용 '+pct+'%'
+ const n=Number(stage.value),[label,question,answer]=rollout[n]
+ $('#blocks').innerHTML=rollout.map((_,i)=>'<b class="'+(i<=n?'active':'')+'"></b>').join('')
+ $('#stageTitle').textContent=label
+ $('#scope').textContent=(n+1)+' / '+rollout.length
  $('#stageQuestion').textContent=question
  $('#stageAnswer').textContent=answer
  stage.setAttribute('aria-valuetext',label+' · '+$('#scope').textContent)
@@ -460,10 +457,11 @@ function calculate(){
  })
  const [a,b,c]=values,d=a-b-c,output=$('#saving')
  if(!Number.isFinite(d)){output.textContent='만 원 단위의 정수로 입력해 주세요. 인력 운영비는 1 이상, 나머지는 0 이상입니다.';return}
- if(!d){output.textContent='기존 운영 비용과 동일합니다.';return}
+ if(!d){output.textContent='가정 변경 · 기존 운영 비용과 동일합니다.';return}
  const pct=Math.abs(d)*100/a
  const rate=pct<0.1?'0.1% 미만':pct.toLocaleString('ko-KR',{minimumFractionDigits:1,maximumFractionDigits:1})+'%'
- output.textContent='연간 '+(d<0?'추가 비용 ':'절감액 ')+formatMoney(Math.abs(d))+'  ·  '+rate+(d<0?' 증가':' 절감')
+ const baseline=values.every((v,i)=>v===Number(amounts[i].defaultValue.replaceAll(',','')))
+ output.textContent=(baseline?'당시 비용 기준 · 연간 ':'가정 변경 · 연간 ')+(d<0?'추가 비용 ':'절감액 ')+formatMoney(Math.abs(d))+'  ·  '+rate+(d<0?' 증가':' 절감')
 }
 $('#calc').onreset=()=>setTimeout(calculate)
 $('#calc').onsubmit=e=>e.preventDefault()
@@ -497,7 +495,7 @@ const duration=()=>durations[pos]*1000
 function drawChart(data){
  if(data==='closing')return '<div class="closing">'+drawChart([['약 1.76억 원','연간 환산 비용 절감'],['약 6천 개','단계적 전환 대상 매장'],['50% → 70%','담당자 미운영 시간대 예약 성공률']])+'<div class="closingSign">하윤택 <span>Operations Team Lead</span></div></div>'
  if(data==='bars')return $('#results .cols').outerHTML
- if(data==='ramp')return '<div class="stairs">'+[20,40,60,80,100].map(x=>'<b style="height:'+x+'%">'+x+'%</b>').join('')+'</div><small>전화 확인 대상 업무의 적용 범위 예시</small>'
+ if(data==='ramp')return drawChart([['사전 안내','매장과 예약 담당자'],['시범 운영','결제액이 낮은 매장부터'],['약 20%씩','매주 성공률과 반응 확인'],['전면 전환','전화 확인 대상 예약']])
  if(data==='flow')return '<div class="miniFlow"><div><b>기존</b>슬랙 확인 → 담당자 전화 → 결과 입력</div><div><b>도입 후</b>자동 발신 → 매장 응답 → 결과 자동 반영</div></div>'
  return '<div class="diagram">'+data.map(([k,t])=>'<div>'+(/^[a-z-]+$/.test(k)?icon(k):'<b>'+k+'</b>')+t+'</div>').join('')+'</div>'
 }
